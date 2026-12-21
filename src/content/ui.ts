@@ -1,0 +1,280 @@
+import type { Daytime } from '@/lib/sun';
+
+export type Locale = 'en' | 'ar';
+
+export interface Words {
+  title: string;
+  description: string;
+  skip: string;
+  nav: { work: string; ground: string; about: string; contact: string; other: string };
+  hero: {
+    heading: string;
+    text: string;
+    work: string;
+    contact: string;
+    hint: string;
+    touch: string;
+  };
+  time: { label: string; now: string; inDubai: string; names: Record<Daytime, string> };
+  tour: {
+    heading: string;
+    intro: string;
+    building: string;
+    details: string;
+    backend: string;
+    frontend: string;
+    tests: (n: number) => string;
+    index: string;
+    api: string;
+    web: string;
+  };
+  ground: {
+    heading: string;
+    text: string;
+    uses: string;
+    not: string;
+    count: (n: number) => string;
+  };
+  about: { heading: string; text: string[]; facts: { term: string; value: string }[] };
+  contact: {
+    heading: string;
+    text: string;
+    email: string;
+    whatsapp: string;
+    linkedin: string;
+    github: string;
+    cv: string;
+  };
+  project: {
+    back: string;
+    hard: string;
+    section: string;
+    sectionText: string;
+    roof: string;
+    basement: string;
+    measured: string;
+    gallery: string;
+    tests: string;
+    testsText: string;
+    all: (n: number) => string;
+    next: string;
+    open: string;
+  };
+  footer: { text: string; source: string };
+  missing: { heading: string; text: string; home: string };
+  still: string;
+}
+
+export const UI: Record<Locale, Words> = {
+  en: {
+    title: 'Mohamed Vaseem, full stack developer for Dubai',
+    description:
+      'A skyline of eleven products for the Gulf. Every tower is a project by Mohamed Vaseem, every window is one of its automated tests, and the sky is the one over Dubai right now.',
+    skip: 'Skip to the work',
+    nav: {
+      work: 'Work',
+      ground: 'Foundations',
+      about: 'About',
+      contact: 'Contact',
+      other: 'العربية',
+    },
+    hero: {
+      heading: 'This skyline is my work.',
+      text: 'I’m Mohamed Vaseem, a full stack developer moving to Dubai. Every tower is a product I built for the Gulf, and every window is one of its automated tests. The sky is the one over Dubai right now.',
+      work: 'See the work',
+      contact: 'Contact me',
+      hint: 'Point at a window to read its test.',
+      touch: 'Tap a window to read its test.',
+    },
+    time: {
+      label: 'Time in Dubai',
+      now: 'Now',
+      inDubai: 'in Dubai',
+      names: {
+        night: 'night',
+        dawn: 'dawn',
+        morning: 'morning',
+        noon: 'midday',
+        afternoon: 'afternoon',
+        sunset: 'sunset',
+        dusk: 'dusk',
+      },
+    },
+    tour: {
+      heading: 'Eleven towers, in the order they were built',
+      intro:
+        'Each one is a complete product with its own backend and frontend, in English and Arabic. Where something is hard, a test makes it happen on purpose.',
+      building: 'The tower',
+      details: 'How it is built',
+      backend: 'Backend code',
+      frontend: 'Frontend code',
+      tests: (n) => `${n} windows, ${n} tests`,
+      index: 'Towers',
+      api: 'Backend test',
+      web: 'Frontend test',
+    },
+    ground: {
+      heading: 'The foundations',
+      text: 'A skyline needs piles. Each column is one tower, and each row is something that carries it.',
+      uses: 'uses it',
+      not: 'does not use it',
+      count: (n) => `${n} of 11`,
+    },
+    about: {
+      heading: 'About me',
+      text: [
+        'I am a full stack developer from Chennai with two years of experience, and I am moving to Dubai. So I built for Dubai first: rent that is paid by cheque, car auctions, visitor passes for towers, bookings for the desert, and every page in Arabic as well as in English.',
+        'What I like most is the moment where software usually breaks. Two people take the last seat. A bid comes in the last second. The network is gone. Each of my projects has a test that forces this moment to happen, and then it has to hold.',
+      ],
+      facts: [
+        { term: 'Work', value: 'Full stack: Python and TypeScript, database to interface' },
+        { term: 'Experience', value: '2 years' },
+        { term: 'From', value: 'Chennai, India' },
+        { term: 'Next', value: 'Dubai, United Arab Emirates' },
+      ],
+    },
+    contact: {
+      heading: 'The next plot is empty.',
+      text: 'If you are looking for a full stack developer in Dubai, or have something in mind that should stand here, write to me.',
+      email: 'Write an email',
+      whatsapp: 'WhatsApp',
+      linkedin: 'LinkedIn',
+      github: 'GitHub',
+      cv: 'Download my CV',
+    },
+    project: {
+      back: 'The skyline',
+      hard: 'The hard part',
+      section: 'The tower from the inside',
+      sectionText: 'Every floor is a layer of the program. The data lives in the basement.',
+      roof: 'Street level',
+      basement: 'Basement',
+      measured: 'In numbers',
+      gallery: 'How it looks',
+      tests: 'The tests behind the windows',
+      testsText:
+        'Each lit window is a test that runs on every push. Its name comes straight from the code.',
+      all: (n) => `Show all ${n} tests`,
+      next: 'Next tower',
+      open: 'Open the picture in full size',
+    },
+    footer: {
+      text: 'The city is drawn live in your browser. No photo, no video.',
+      source: 'Code of this site',
+    },
+    missing: {
+      heading: 'Nothing stands here yet.',
+      text: 'This address has no page. The skyline is one click away.',
+      home: 'Back to the skyline',
+    },
+    still: 'The skyline at night: eleven lit towers along the water, mirrored in it',
+  },
+
+  ar: {
+    title: 'محمد وسيم، مطوّر متكامل لدبي',
+    description:
+      'أفق من أحد عشر منتجاً للخليج. كل برج مشروع لمحمد وسيم، وكل نافذة اختبار آلي من اختباراته، والسماء هي سماء دبي الآن.',
+    skip: 'انتقل إلى الأعمال',
+    nav: {
+      work: 'الأعمال',
+      ground: 'الأساسات',
+      about: 'من أنا',
+      contact: 'تواصل',
+      other: 'English',
+    },
+    hero: {
+      heading: 'هذا الأفق من عملي.',
+      text: 'أنا محمد وسيم، مطوّر متكامل (Full Stack) أنتقل إلى دبي. كل برج منتج بنيته للخليج، وكل نافذة اختبار آلي من اختباراته. أما السماء فهي سماء دبي في هذه اللحظة.',
+      work: 'شاهد الأعمال',
+      contact: 'تواصل معي',
+      hint: 'أشر إلى نافذة لتقرأ اختبارها.',
+      touch: 'المس نافذة لتقرأ اختبارها.',
+    },
+    time: {
+      label: 'الوقت في دبي',
+      now: 'الآن',
+      inDubai: 'في دبي',
+      names: {
+        night: 'ليل',
+        dawn: 'فجر',
+        morning: 'صباح',
+        noon: 'ظهر',
+        afternoon: 'عصر',
+        sunset: 'غروب',
+        dusk: 'شفق',
+      },
+    },
+    tour: {
+      heading: 'أحد عشر برجاً بترتيب بنائها',
+      intro:
+        'كل منها منتج كامل بخادم وواجهة خاصين به، بالعربية والإنجليزية. وحيث تكمن الصعوبة اختبار يصنعها عمداً.',
+      building: 'البرج',
+      details: 'كيف بُني',
+      backend: 'شيفرة الخادم',
+      frontend: 'شيفرة الواجهة',
+      tests: (n) => `${n} نافذة، ${n} اختباراً`,
+      index: 'الأبراج',
+      api: 'اختبار الخادم',
+      web: 'اختبار الواجهة',
+    },
+    ground: {
+      heading: 'الأساسات',
+      text: 'يحتاج الأفق إلى أوتاد. كل عمود برج، وكل صف شيء يحمله.',
+      uses: 'يستخدمه',
+      not: 'لا يستخدمه',
+      count: (n) => `${n} من 11`,
+    },
+    about: {
+      heading: 'من أنا',
+      text: [
+        'أنا مطوّر متكامل من تشيناي بخبرة سنتين، وأنتقل إلى دبي. لذلك بنيت لدبي أولاً: إيجار يُدفع بالشيكات، ومزادات سيارات، وتصاريح زوار للأبراج، وحجوزات للصحراء، وكل صفحة بالعربية كما بالإنجليزية.',
+        'أكثر ما أحبه هو اللحظة التي تتعطل فيها البرامج عادة: شخصان يأخذان المقعد الأخير، ومزايدة تصل في الثانية الأخيرة، وشبكة تنقطع. في كل مشروع من مشاريعي اختبار يفرض حدوث هذه اللحظة، وعلى البرنامج أن يصمد.',
+      ],
+      facts: [
+        { term: 'العمل', value: 'تطوير متكامل: Python وTypeScript من قاعدة البيانات إلى الواجهة' },
+        { term: 'الخبرة', value: 'سنتان' },
+        { term: 'من', value: 'تشيناي، الهند' },
+        { term: 'إلى', value: 'دبي، الإمارات العربية المتحدة' },
+      ],
+    },
+    contact: {
+      heading: 'الأرض التالية خالية.',
+      text: 'إن كنت تبحث عن مطوّر متكامل في دبي، أو في بالك شيء يستحق أن يُبنى هنا، فاكتب لي.',
+      email: 'اكتب لي بريداً',
+      whatsapp: 'واتساب',
+      linkedin: 'LinkedIn',
+      github: 'GitHub',
+      cv: 'نزّل سيرتي الذاتية',
+    },
+    project: {
+      back: 'الأفق',
+      hard: 'الجزء الصعب',
+      section: 'البرج من الداخل',
+      sectionText: 'كل طابق طبقة من البرنامج، والبيانات تسكن القبو.',
+      roof: 'مستوى الشارع',
+      basement: 'القبو',
+      measured: 'بالأرقام',
+      gallery: 'كيف يبدو',
+      tests: 'الاختبارات خلف النوافذ',
+      testsText:
+        'كل نافذة مضاءة اختبار يعمل مع كل دفعة شيفرة. واسمها مأخوذ من الشيفرة نفسها، بالإنجليزية.',
+      all: (n) => `اعرض كل الاختبارات (${n})`,
+      next: 'البرج التالي',
+      open: 'افتح الصورة بحجمها الكامل',
+    },
+    footer: {
+      text: 'تُرسم المدينة مباشرة في متصفحك، بلا صورة ولا فيديو.',
+      source: 'شيفرة هذا الموقع',
+    },
+    missing: {
+      heading: 'لا شيء هنا بعد.',
+      text: 'لا توجد صفحة على هذا العنوان، والأفق على بعد نقرة.',
+      home: 'العودة إلى الأفق',
+    },
+    still: 'الأفق ليلاً: أحد عشر برجاً مضاءً على الماء تنعكس فيه',
+  },
+};
+
+export const other = (locale: Locale): Locale => (locale === 'en' ? 'ar' : 'en');
+export const home = (locale: Locale) => (locale === 'en' ? '/' : '/ar/');
+export const work = (locale: Locale, slug: string) => `${home(locale)}work/${slug}/`;
