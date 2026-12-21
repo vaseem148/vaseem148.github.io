@@ -159,6 +159,87 @@ export function crown(
       }
       box(0, -0.4, 1.1, 0.9, 1.1);
       break;
+    case 'mizan': {
+      // A pair of scales, and always level.
+      const brass = '#d0a548';
+      box(0, -0.3, 2.6, 0.6, 2, '#cdb891');
+      box(0, -0.3, 1.6, 1.1, 1.2, '#cdb891');
+      const [px, pz, beam] = [x, z - 0.3, y + 6.2];
+      m.bar([px, y + 1.1, pz], [px, beam + 0.5, pz], 0.2, 0.12, brass, 10, 0.12);
+      m.bar([px, beam + 0.5, pz], [px, beam + 1.1, pz], 0.24, 0.03, brass, 10, 0.12);
+      m.bar([px - 2.7, beam, pz], [px + 2.7, beam, pz], 0.11, 0.11, brass, 8, 0.12);
+      for (const s of [-2.6, 2.6]) {
+        const pan = beam - 2.9;
+        for (const angle of [0.5, 2.6, 4.7])
+          m.bar(
+            [px + s, beam, pz],
+            [px + s + Math.cos(angle) * 1.05, pan + 0.3, pz + Math.sin(angle) * 1.05],
+            0.03,
+            0.03,
+            brass,
+            3,
+          );
+        m.bar([px + s, pan, pz], [px + s, pan + 0.3, pz], 0.55, 1.12, brass, 18, 0.16);
+      }
+      break;
+    }
+    case 'majlis': {
+      // A tent of woven wool: red, black and the white of the sheep.
+      const wool = ['#9c3327', '#9c3327', '#efe4cf', '#2c2623', '#efe4cf', '#9c3327'];
+      const [across, along] = [24, 8];
+      const [wide, deep] = [w - 0.3, d - 0.4];
+      const on = (i: number, j: number): Vec => {
+        const [u, v] = [i / across, j / along];
+        // Three poles hold the cloth up, and it hangs between them.
+        const poles = Math.abs(Math.cos(u * Math.PI * 3 - Math.PI / 2)) ** 1.6;
+        const roof = (1 - Math.abs(2 * v - 1)) ** 0.8;
+        return [x + (u - 0.5) * wide, y + 2.5 + roof * (1.7 + 1.5 * poles), z + (v - 0.5) * deep];
+      };
+      for (let i = 0; i < across; i++)
+        for (let j = 0; j < along; j++)
+          m.quad(
+            on(i, j + 1),
+            on(i + 1, j + 1),
+            on(i + 1, j),
+            on(i, j),
+            wool[i % wool.length],
+            0.1,
+          );
+      for (const u of [1 / 6, 1 / 2, 5 / 6]) {
+        const at = x + (u - 0.5) * wide;
+        m.bar([at, y, z], [at, y + 6.05, z], 0.07, 0.05, '#7a5a3e', 5);
+      }
+      for (let i = 0; i <= 6; i++)
+        for (const s of [-0.5, 0.5]) {
+          const at = x + (i / 6 - 0.5) * wide;
+          m.bar([at, y, z + s * deep], [at, y + 2.5, z + s * deep], 0.05, 0.05, '#7a5a3e', 4);
+        }
+      // Cushions around the sides.
+      m.box(x, y, z - 1.4, 4.6, 0.7, 0.7, '#8c2f26');
+      for (const s of [-2, 2]) m.box(x + s, y, z - 0.2, 0.7, 0.7, 2.2, '#8c2f26');
+      break;
+    }
+    case 'sira': {
+      // Lines that are marked in yellow, and the pen that did it.
+      const yellow = '#ffd92e';
+      const stroke = (floor: number, from: number, columns: number) => {
+        const h = QUAY + LOBBY + floor * FLOOR - 0.1;
+        const left = x - w / 2 + from;
+        m.box(left + columns / 2, h, z + d / 2 + 0.03, columns, 0.42, 0.12, yellow, 0.42);
+        // A stroke that begins at the edge goes around it.
+        if (from === 0) m.box(x - w / 2 - 0.03, h, z, 0.12, 0.42, d + 0.18, yellow, 0.42);
+      };
+      stroke(14, 0, 4);
+      stroke(13, 1, 3);
+      stroke(9, 0, 5);
+      stroke(5, 1, 4);
+      const tip: Vec = [x - 0.9, y + 0.5, z - 0.2];
+      const pen = (t: number): Vec => [tip[0] + 2.3 * t, tip[1] + 5.9 * t, tip[2]];
+      m.bar(tip, pen(0.13), 0.12, 0.34, '#2a3350', 8);
+      m.bar(pen(0.13), pen(0.72), 0.52, 0.52, yellow, 14, 0.3);
+      m.bar(pen(0.72), pen(1), 0.56, 0.5, '#24304f', 14);
+      break;
+    }
   }
 }
 

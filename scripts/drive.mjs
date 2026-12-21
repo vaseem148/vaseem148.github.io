@@ -49,9 +49,21 @@ try {
     const apart = labels.every((b, i) => !i || b.left >= labels[i - 1].right - 1);
     check(
       'all towers have a name, and no name covers another',
-      labels.length === 11 && apart,
+      labels.length === SLUGS.length && apart,
       labels,
     );
+
+    const arabic = await page.evaluate(() => {
+      const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      const found = [];
+      while (texts.nextNode()) {
+        const { textContent, parentElement } = texts.currentNode;
+        if (/[\u0600-\u06ff]/.test(textContent) && !parentElement.closest('script, a[lang=ar]'))
+          found.push(textContent);
+      }
+      return found;
+    });
+    check('the English page is English, up to the way to the Arabic one', !arabic.length, arabic);
 
     await page.focus('.hour input');
     await page.$eval('.hour input', (input) => {
@@ -144,7 +156,7 @@ try {
     const [dir, first, last] = await page.evaluate(() => {
       const x = (slug) =>
         document.querySelector(`[data-tower=${slug}]`).getBoundingClientRect().left;
-      return [document.documentElement.dir, x('sakan'), x('qanat')];
+      return [document.documentElement.dir, x('sakan'), x('sira')];
     });
     check('in Arabic the city runs from right to left', dir === 'rtl' && first > last, [
       first,

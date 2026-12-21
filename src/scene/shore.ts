@@ -6,6 +6,9 @@ export const LAMP_SPACING = 5.2;
 export const LAMP_Z = 5.6;
 /** Where the quay ends and the water begins. */
 export const EDGE = 7.4;
+/** Lamps on each side of the middle; railing, palms and gardens reach as far. */
+const LAMPS = 20;
+const REACH = LAMPS * LAMP_SPACING;
 
 const STREET = '#ffb56a';
 const DANGER = '#ff3b2e';
@@ -13,22 +16,23 @@ const DANGER = '#ff3b2e';
 /** The promenade: paving, sea wall, railing, lamps, palms, benches and a jetty for the abra. */
 export function quay(m: Shape, lamps: Lamp[], side: 1 | -1, random: () => number) {
   m.at(0, 0);
-  const far = 230;
+  const far = 270;
   m.quad([-far, QUAY, EDGE], [far, QUAY, EDGE], [far, QUAY, -260], [-far, QUAY, -260], '#b9b0a2');
   m.quad([-far, 0, EDGE], [far, 0, EDGE], [far, QUAY, EDGE], [-far, QUAY, EDGE], '#a59a8a');
   m.box(0, QUAY, EDGE - 0.1, far * 2, 0.09, 0.34, '#d5cdbf');
-  for (let x = -84; x <= 84; x += 1.3) m.box(x, QUAY, EDGE - 0.1, 0.045, 0.62, 0.045, '#4a5154');
-  m.box(0, QUAY + 0.6, EDGE - 0.1, 170, 0.05, 0.06, '#4a5154');
-  m.box(0, QUAY + 0.34, EDGE - 0.1, 170, 0.03, 0.03, '#4a5154');
+  for (let x = -REACH; x <= REACH; x += 1.3)
+    m.box(x, QUAY, EDGE - 0.1, 0.045, 0.62, 0.045, '#4a5154');
+  m.box(0, QUAY + 0.6, EDGE - 0.1, REACH * 2, 0.05, 0.06, '#4a5154');
+  m.box(0, QUAY + 0.34, EDGE - 0.1, REACH * 2, 0.03, 0.03, '#4a5154');
 
-  for (let i = -16; i <= 16; i++) {
+  for (let i = -LAMPS; i <= LAMPS; i++) {
     const x = i * LAMP_SPACING;
     m.bar([x, QUAY, LAMP_Z], [x, QUAY + 1.9, LAMP_Z], 0.05, 0.035, '#3f4649', 5);
     m.box(x, QUAY + 1.88, LAMP_Z, 0.26, 0.07, 0.26, '#3f4649');
     m.box(x, QUAY + 1.72, LAMP_Z, 0.16, 0.16, 0.16, '#ffe0b0', 2.6);
     lamps.push({ at: [x, QUAY + 1.8, LAMP_Z], colour: STREET, size: 2.2, beat: 1 });
   }
-  for (let i = -17; i < 17; i++) {
+  for (let i = -LAMPS; i < LAMPS; i++) {
     const x = (i + 0.5) * LAMP_SPACING + (random() - 0.5) * 0.8;
     // Nothing grows in front of the board of the empty plot.
     if (Math.abs(x * side - PLOT.x) > 6)
@@ -36,8 +40,8 @@ export function quay(m: Shape, lamps: Lamp[], side: 1 | -1, random: () => number
     if (i % 2 === 0) m.box(x + 1.3, QUAY, LAMP_Z + 0.3, 1, 0.24, 0.3, '#8d6f52');
   }
   // Low gardens between the towers.
-  for (let i = 0; i < 46; i++) {
-    const x = -80 + i * 3.5 + random();
+  for (let i = 0; i < 58; i++) {
+    const x = -101 + i * 3.5 + random();
     const z = 2.4 - random() * 1.5;
     const colour = i % 3 ? '#5c7448' : '#738a55';
     m.box(x, QUAY, z, 1 + random() * 1.6, 0.25 + random() * 0.25, 0.7, colour);
@@ -194,9 +198,9 @@ export function farAway(m: Shape, random: () => number) {
       if (random() > 0.6) m.box(0.4, QUAY + height, 0, w * 0.5, height * 0.18, 2, '#8f949a');
     }
   };
-  row(42, -48, 250, 4, 15);
-  row(52, -92, 330, 6, 27);
-  row(54, -150, 430, 10, 44);
+  row(48, -48, 290, 4, 15);
+  row(60, -92, 380, 6, 27);
+  row(62, -150, 490, 10, 44);
 }
 
 /** An abra: the wooden boat that crosses the creek for one dirham. */

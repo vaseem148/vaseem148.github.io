@@ -66,8 +66,8 @@ export const toGrid = (x: number, z: number): [number, number] => [
   x * sin + z * cos,
 ];
 
-/** `side` is -1 for readers of Arabic: the first tower then stands on the right. */
-export function buildCity(side: 1 | -1): City {
+/** `side` is -1 for readers of Arabic: the first tower then stands on the right. `widths` belong to the signs. */
+export function buildCity(side: 1 | -1, widths: number[]): City {
   const matte = new Shape();
   const solids: Solid[] = [];
   const lamps: Lamp[] = [];
@@ -204,7 +204,7 @@ export function buildCity(side: 1 | -1): City {
       tower: [walls.tower, 1],
     }),
     matte: matte.build(),
-    signs: signs(anchors.signs, side),
+    signs: signs(anchors.signs, side, widths),
     lamps: geometry({
       position: [lamps.flatMap((l) => l.at), 3],
       tone: [lamps.flatMap((l) => [...linear(l.colour), l.beat]), 4],

@@ -2,16 +2,16 @@
 
 **[vaseem148.github.io](https://vaseem148.github.io)** is the portfolio of Mohamed Vaseem, full stack developer.
 
-![A skyline at night. Eleven towers with Arabic signs stand on a creek, and their lit windows are mirrored in the water.](public/og.jpg)
+![A skyline at night. Fourteen towers with lit signs stand on a creek, and their lit windows are mirrored in the water.](public/og.jpg)
 
 It is a city on the water in Dubai, drawn live in the browser.
 
-- **Every tower is a project.** There are eleven, each with its own shape, crown and Arabic sign.
+- **Every tower is a project.** There are fourteen, each with its own shape, crown and sign.
 - **Every window is an automated test** of that project. The more tests, the taller the tower. Point at a window and it tells you which test it is.
 - **The sky is the one over Dubai right now.** The position of the sun is worked out from the date and the time, so the city has its sunrise, its sunset and its lights. The slider moves through the day.
-- **The last plot is empty**, with a crane and a board: "Your project here".
+- **The last plot is empty**, with a crane and a board: "Your project could stand here".
 
-English and Arabic, with the page mirrored for Arabic. It works on a phone, with a keyboard, with reduced motion, and shows a picture where 3D is not available.
+The site is in English. An Arabic version, with the page and the city mirrored and Arabic signs on the roofs, is one click away. It works on a phone, with a keyboard, with reduced motion, and shows a picture where 3D is not available.
 
 ## The projects
 
@@ -28,6 +28,9 @@ English and Arabic, with the page mirrored for Arabic. It works on a phone, with
 | **Nisba**           | Which ads really bring orders                       | 256   | [backend](https://github.com/vaseem148/Multi-Touch-Attribution-MTA-Real-Time-ROAS-Engine-be), [frontend](https://github.com/vaseem148/Multi-Touch-Attribution-MTA-Real-Time-ROAS-Engine-fe)                                                             |
 | **Kashif**          | Finds a leaked key before a thief uses it           | 223   | [backend](https://github.com/vaseem148/Autonomous-Cyber-Threat-Secret-Leak-Detection-Engine-be), [frontend](https://github.com/vaseem148/Autonomous-Cyber-Threat-Secret-Leak-Detection-Engine-fe)                                                       |
 | **Qanat**           | Files go straight from device to device             | 120   | [backend](https://github.com/vaseem148/Peer-to-Peer-Encrypted-Asset-Transfer-Sync-BE), [frontend](https://github.com/vaseem148/Peer-to-Peer-Encrypted-Asset-Transfer-Sync-FE)                                                                           |
+| **Mizan**           | A whole company in one ledger that never tips       | 87    | [backend](https://github.com/vaseem148/End-to-End-Business-System_BE), [frontend](https://github.com/vaseem148/End-to-End-Business-System_FE)                                                                                                           |
+| **Majlis**          | Team chat that loses no message                     | 76    | [backend](https://github.com/vaseem148/Real-Time-Chat-App_Backend), [frontend](https://github.com/vaseem148/Real-Time-Chat-App_frontend)                                                                                                                |
+| **Sira**            | A CV score that shows its proof                     | 121   | [backend](https://github.com/vaseem148/AI-Resume-Analyzer_backend), [frontend](https://github.com/vaseem148/AI-Resume-Analyzer_frontend)                                                                                                                |
 
 ## How it is made
 
@@ -56,7 +59,7 @@ pnpm dev          # http://localhost:3011
 | `pnpm build`    | writes the finished site to `out/`                                                                |
 | `pnpm start`    | serves `out/` on port 3011                                                                        |
 | `pnpm test`     | unit tests: sun, sky before first paint, windows                                                  |
-| `pnpm drive`    | goes through the finished site in Chrome with 25 checks (run `pnpm build` and `pnpm start` first) |
+| `pnpm drive`    | goes through the finished site in Chrome with 26 checks (run `pnpm build` and `pnpm start` first) |
 | `pnpm pictures` | takes the preview picture and the picture for browsers without 3D                                 |
 
 Add `?at=18:20` to the address to see the city at that time.

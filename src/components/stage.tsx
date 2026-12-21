@@ -193,7 +193,9 @@ export function Stage({ locale }: { locale: Locale }) {
         text: known ? names[hit.window] : copy.line,
         from: known
           ? `${rtl ? arabic : name} · ${kind} ${hit.window + 1}/${names.length}`
-          : `${name} · ${arabic}`,
+          : rtl
+            ? `${arabic} · ${name}`
+            : name,
       });
     };
 
@@ -294,7 +296,7 @@ export function Stage({ locale }: { locale: Locale }) {
       const [{ City }, names] = await Promise.all([
         import('@/scene/city'),
         import('@/content/tests.json'),
-        document.fonts.load(`700 100px ${FONT}`, 'سكن'),
+        document.fonts.load(`700 100px ${FONT}`, 'Sakan سكن'),
         document.fonts.load(`600 80px ${FONT}`, 'Your project'),
       ]);
       if (signal.aborted) return;
@@ -304,6 +306,8 @@ export function Stage({ locale }: { locale: Locale }) {
         windows: SLUGS.map((slug) => tests![slug].api.length + tests![slug].web.length),
         rtl,
         family: FONT,
+        names: SLUGS.map((slug) => (rtl ? TOWERS[slug].sign.text : PROJECTS[slug].short)),
+        board: rtl ? ['مشروعك هنا', 'Your project here'] : ['Your project', 'could stand here'],
         light: matchMedia('(pointer: coarse)').matches,
         sharpness: Number(query.get('sharpness')) || undefined,
         still: calm,
