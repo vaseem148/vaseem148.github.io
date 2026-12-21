@@ -749,7 +749,7 @@ dl {
 }
 
 .piles .wide {
-  width: 31%;
+  width: 25%;
 }
 
 .piles .number {
@@ -1366,7 +1366,7 @@ h1.both.long {
 
   .piles tr {
     display: grid;
-    grid-template-columns: repeat(11, minmax(0, 1fr));
+    grid-template-columns: repeat(14, minmax(0, 1fr));
   }
 
   .piles thead td {
@@ -1387,12 +1387,12 @@ h1.both.long {
   }
 
   .piles tbody th {
-    grid-column: 1 / 9;
+    grid-column: 1 / 12;
     padding-block: 10px 6px;
   }
 
   .piles .many {
-    grid-column: 9 / 12;
+    grid-column: 12 / 15;
     grid-row: 1;
     height: auto;
     padding-block: 10px 6px;

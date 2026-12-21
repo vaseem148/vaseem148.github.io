@@ -69,7 +69,7 @@ export const UI: Record<Locale, Words> = {
   en: {
     title: 'Mohamed Vaseem, full stack developer for Dubai',
     description:
-      'A skyline of eleven products for the Gulf. Every tower is a project by Mohamed Vaseem, every window is one of its automated tests, and the sky is the one over Dubai right now.',
+      'A skyline of fourteen products for the Gulf. Every tower is a project by Mohamed Vaseem, every window is one of its automated tests, and the sky is the one over Dubai right now.',
     skip: 'Skip to the work',
     nav: {
       work: 'Work',
@@ -101,7 +101,7 @@ export const UI: Record<Locale, Words> = {
       },
     },
     tour: {
-      heading: 'Eleven towers, in the order they were built',
+      heading: 'Fourteen towers, in the order they were built',
       intro:
         'Each one is a complete product with its own backend and frontend, in English and Arabic. Where something is hard, a test makes it happen on purpose.',
       building: 'The tower',
@@ -118,7 +118,7 @@ export const UI: Record<Locale, Words> = {
       text: 'A skyline needs piles. Each column is one tower, and each row is something that carries it.',
       uses: 'uses it',
       not: 'does not use it',
-      count: (n) => `${n} of 11`,
+      count: (n) => `${n} of 14`,
     },
     about: {
       heading: 'About me',
@@ -127,7 +127,8 @@ export const UI: Record<Locale, Words> = {
         'What I like most is the moment where software usually breaks. Two people take the last seat. A bid comes in the last second. The network is gone. Each of my projects has a test that forces this moment to happen, and then it has to hold.',
       ],
       facts: [
-        { term: 'Work', value: 'Full stack: Python and TypeScript, database to interface' },
+        { term: 'Work', value: 'Full stack, database to interface' },
+        { term: 'Languages', value: 'TypeScript, Python, Java, Rust, C#, SQL' },
         { term: 'Experience', value: '2 years' },
         { term: 'From', value: 'Chennai, India' },
         { term: 'Next', value: 'Dubai, United Arab Emirates' },
@@ -167,13 +168,13 @@ export const UI: Record<Locale, Words> = {
       text: 'This address has no page. The skyline is one click away.',
       home: 'Back to the skyline',
     },
-    still: 'The skyline at night: eleven lit towers along the water, mirrored in it',
+    still: 'The skyline at night: fourteen lit towers along the water, mirrored in it',
   },
 
   ar: {
     title: 'محمد وسيم، مطوّر متكامل لدبي',
     description:
-      'أفق من أحد عشر منتجاً للخليج. كل برج مشروع لمحمد وسيم، وكل نافذة اختبار آلي من اختباراته، والسماء هي سماء دبي الآن.',
+      'أفق من أربعة عشر منتجاً للخليج. كل برج مشروع لمحمد وسيم، وكل نافذة اختبار آلي من اختباراته، والسماء هي سماء دبي الآن.',
     skip: 'انتقل إلى الأعمال',
     nav: {
       work: 'الأعمال',
@@ -205,7 +206,7 @@ export const UI: Record<Locale, Words> = {
       },
     },
     tour: {
-      heading: 'أحد عشر برجاً بترتيب بنائها',
+      heading: 'أربعة عشر برجاً بترتيب بنائها',
       intro:
         'كل منها منتج كامل بخادم وواجهة خاصين به، بالعربية والإنجليزية. وحيث تكمن الصعوبة اختبار يصنعها عمداً.',
       building: 'البرج',
@@ -222,7 +223,7 @@ export const UI: Record<Locale, Words> = {
       text: 'يحتاج الأفق إلى أوتاد. كل عمود برج، وكل صف شيء يحمله.',
       uses: 'يستخدمه',
       not: 'لا يستخدمه',
-      count: (n) => `${n} من 11`,
+      count: (n) => `${n} من 14`,
     },
     about: {
       heading: 'من أنا',
@@ -231,7 +232,8 @@ export const UI: Record<Locale, Words> = {
         'أكثر ما أحبه هو اللحظة التي تتعطل فيها البرامج عادة: شخصان يأخذان المقعد الأخير، ومزايدة تصل في الثانية الأخيرة، وشبكة تنقطع. في كل مشروع من مشاريعي اختبار يفرض حدوث هذه اللحظة، وعلى البرنامج أن يصمد.',
       ],
       facts: [
-        { term: 'العمل', value: 'تطوير متكامل: Python وTypeScript من قاعدة البيانات إلى الواجهة' },
+        { term: 'العمل', value: 'تطوير متكامل من قاعدة البيانات إلى الواجهة' },
+        { term: 'لغات البرمجة', value: 'TypeScript، Python، Java، Rust، C#، SQL' },
         { term: 'الخبرة', value: 'سنتان' },
         { term: 'من', value: 'تشيناي، الهند' },
         { term: 'إلى', value: 'دبي، الإمارات العربية المتحدة' },
@@ -271,7 +273,7 @@ export const UI: Record<Locale, Words> = {
       text: 'لا توجد صفحة على هذا العنوان، والأفق على بعد نقرة.',
       home: 'العودة إلى الأفق',
     },
-    still: 'الأفق ليلاً: أحد عشر برجاً مضاءً على الماء تنعكس فيه',
+    still: 'الأفق ليلاً: أربعة عشر برجاً مضاءً على الماء تنعكس فيه',
   },
 };
 

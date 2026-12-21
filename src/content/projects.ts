@@ -1,4 +1,4 @@
-import type { Slug } from '@/lib/towers';
+import { SLUGS, type Slug } from '@/lib/towers';
 
 export interface Fact {
   value: string;
@@ -1077,6 +1077,273 @@ export const PROJECTS: Record<Slug, Project> = {
       ],
     },
   },
+  mizan: {
+    name: 'Mizan',
+    short: 'Mizan',
+    arabic: 'ميزان',
+    repos: {
+      api: `${github}/End-to-End-Business-System_BE`,
+      web: `${github}/End-to-End-Business-System_FE`,
+    },
+    pictures: ['invoice', 'bill', 'vat', 'invoice-ar'],
+    proof: [{ lit: 10, of: 40 }],
+    en: {
+      line: 'A whole company in one ledger that never tips',
+      pitch:
+        'Quotations, deliveries, purchases, stock, salaries and the VAT return of a trading company in the UAE, in one program. Every document posts itself to the ledger, and the database refuses whatever would tip the scales.',
+      form: 'A solid trading house under a pair of scales, which is what the name means.',
+      hard: {
+        title: 'Rules that nobody can forget',
+        text: [
+          'Two orders take the same last piece, an average cost loses a fils, somebody corrects an old entry. A check in the program is not enough, because the next program forgets it. So these rules live in the database.',
+          'While somebody types an invoice, the page shows which accounts will move. For that the real posting runs and is taken back, so the preview and the result cannot disagree.',
+        ],
+      },
+      proof:
+        '40 people confirm an order for the last 10 pieces at the same moment. 10 are confirmed, and 30 are told how many are free.',
+      facts: [
+        { value: '0', text: 'gaps in the numbers, although every third entry of the test fails' },
+        {
+          value: '900',
+          text: 'random actions, and documents and ledger still agree to the fils',
+        },
+        { value: '32 s', text: 'to do six months of business again: 2,130 documents' },
+      ],
+      layers: [
+        {
+          name: 'Browser',
+          text: 'Angular: documents, reports, and scales that show what is missing',
+        },
+        {
+          name: 'API',
+          text: 'Java and Spring Boot: 11 modules, and a test that guards their borders',
+        },
+        {
+          name: 'Posting',
+          text: 'Every document becomes an entry with two equal sides. A correction is a reversal',
+        },
+        {
+          name: 'E-invoice',
+          text: 'UBL in the style of PINT AE, with a list of what a receiver would miss',
+        },
+        {
+          name: 'PostgreSQL',
+          text: 'Triggers that refuse unequal entries, changed history and stock below zero',
+        },
+      ],
+      pictures: [
+        'An invoice, the way it came and what it posted',
+        'A bill that does not fit is held',
+        'The VAT return',
+        'The same invoice in Arabic',
+      ],
+    },
+    ar: {
+      line: 'شركة كاملة في دفتر واحد لا يميل',
+      pitch:
+        'عروض الأسعار والتسليم والمشتريات والمخزون والرواتب وإقرار ضريبة القيمة المضافة لشركة تجارية في الإمارات، في برنامج واحد. كل مستند يرحّل نفسه إلى الدفتر، وقاعدة البيانات ترفض ما يُميل الكفّتين.',
+      form: 'دار تجارة متينة فوقها ميزان، وهو معنى الاسم.',
+      hard: {
+        title: 'قواعد لا ينساها أحد',
+        text: [
+          'طلبان يأخذان القطعة الأخيرة نفسها، ومتوسط كلفة يضيّع فلساً، وشخص يصحّح قيداً قديماً. لا يكفي فحص داخل البرنامج لأن البرنامج التالي ينساه، ولذلك تسكن هذه القواعد في قاعدة البيانات.',
+          'وبينما يكتب أحدهم فاتورة تعرض الصفحة الحسابات التي ستتحرك. ولأجل ذلك يُنفَّذ الترحيل الحقيقي ثم يُتراجع عنه، فلا يمكن أن تختلف المعاينة عن النتيجة.',
+        ],
+      },
+      proof: 'أكد 40 شخصاً في اللحظة نفسها طلباً على آخر 10 قطع. تأكد 10 منها، وعرف 30 كم بقي متاحاً.',
+      facts: [
+        { value: '0', text: 'فجوات في الأرقام، مع أن ثلث قيود الاختبار يفشل' },
+        { value: '900', text: 'عملية عشوائية، وما زالت المستندات والدفتر متطابقة حتى الفلس' },
+        { value: '32 ثانية', text: 'لإعادة ستة أشهر من العمل: 2,130 مستنداً' },
+      ],
+      layers: [
+        { name: 'المتصفح', text: 'Angular: المستندات والتقارير، وميزان يُظهر ما ينقص' },
+        { name: 'الخادم', text: 'Java وSpring Boot: 11 وحدة، واختبار يحرس حدودها' },
+        { name: 'الترحيل', text: 'كل مستند يصبح قيداً بطرفين متساويين، والتصحيح قيد عكسي' },
+        {
+          name: 'الفاتورة الإلكترونية',
+          text: 'UBL على نمط PINT AE، مع قائمة بما قد يفتقده المستلم',
+        },
+        {
+          name: 'PostgreSQL',
+          text: 'مشغّلات ترفض القيود غير المتساوية وتغيير الماضي والمخزون السالب',
+        },
+      ],
+      pictures: [
+        'فاتورة: كيف نشأت وماذا رحّلت',
+        'فاتورة مورّد لا تطابق فتُعلَّق',
+        'إقرار ضريبة القيمة المضافة',
+        'الفاتورة نفسها بالعربية',
+      ],
+    },
+  },
+  majlis: {
+    name: 'Majlis',
+    short: 'Majlis',
+    arabic: 'مجلس',
+    repos: {
+      api: `${github}/Real-Time-Chat-App_Backend`,
+      web: `${github}/Real-Time-Chat-App_frontend`,
+    },
+    pictures: ['joined', 'cut', 'voice', 'search'],
+    proof: [{ lit: 40, of: 40 }],
+    en: {
+      line: 'Team chat that loses no message',
+      pitch:
+        'Channels, threads, files and voice for teams on bad connections. A message that the server accepted is never lost, never doubled, and stands in the same place for everybody.',
+      form: 'A low house with a tent on the roof. A majlis is the room where people sit together and talk.',
+      hard: {
+        title: 'Did it arrive?',
+        text: [
+          'A phone in a lift sends a message, and the connection dies. If it sends again, the message may be there twice. If it does not, the message may be lost.',
+          'So each message gets its id on the phone and its number in the database, without holes. The phone keeps what it wrote until it sees it in the log, and whoever notices a hole asks for what is missing.',
+        ],
+      },
+      proof:
+        '40 people wrote 1,600 messages over two servers, and the line was cut 288 times. All 40 ended with the same messages, each once, in the same order.',
+      facts: [
+        { value: '0', text: 'messages lost, doubled or out of order' },
+        { value: '10,000', text: 'deliveries per second to 1,000 people, all on one laptop' },
+        { value: '16 ms', text: 'until half of them have arrived' },
+      ],
+      layers: [
+        { name: 'Browser', text: 'React: works without a connection and sends when it is back' },
+        {
+          name: 'Server',
+          text: 'Rust and axum: a socket for everybody, with a queue that has a limit',
+        },
+        {
+          name: 'Log',
+          text: 'Every channel is a list that only grows. Edits and reactions are entries too',
+        },
+        { name: 'Push', text: 'Wakes a closed app for what is meant for its person' },
+        { name: 'PostgreSQL', text: 'Gives out the numbers and tells the other servers' },
+      ],
+      pictures: [
+        'One of the two had no connection, and is back',
+        'The line is cut, and writing goes on',
+        'A voice message keeps its shape',
+        'Search that finds words the way people type them',
+      ],
+    },
+    ar: {
+      line: 'دردشة فرق لا تضيع فيها رسالة',
+      pitch:
+        'قنوات ونقاشات وملفات وصوت لفرق اتصالها ضعيف. الرسالة التي قبلها الخادم لا تضيع ولا تتكرر، وتقف في المكان نفسه عند الجميع.',
+      form: 'بيت منخفض على سطحه خيمة. فالمجلس هو الغرفة التي يجلس فيها الناس ويتحدثون.',
+      hard: {
+        title: 'هل وصلت؟',
+        text: [
+          'هاتف في مصعد يرسل رسالة ثم ينقطع الاتصال. إن أرسل ثانية فقد تظهر الرسالة مرتين، وإن لم يرسل فقد تضيع.',
+          'لذلك تأخذ كل رسالة هويتها على الهاتف ورقمها في قاعدة البيانات بلا فجوات. ويحتفظ الهاتف بما كتبه حتى يراه في السجل، ومن يلاحظ فجوة يطلب ما ينقصه.',
+        ],
+      },
+      proof:
+        'كتب 40 شخصاً 1,600 رسالة عبر خادمين وانقطع الخط 288 مرة. وانتهى الأربعون إلى الرسائل نفسها، كل منها مرة واحدة وبالترتيب نفسه.',
+      facts: [
+        { value: '0', text: 'رسائل ضاعت أو تكررت أو اختل ترتيبها' },
+        { value: '10,000', text: 'تسليم في الثانية إلى 1,000 شخص، وكل ذلك على حاسوب محمول واحد' },
+        { value: '16 ملّي ثانية', text: 'حتى يصل نصفها' },
+      ],
+      layers: [
+        { name: 'المتصفح', text: 'React: يعمل بلا اتصال ويرسل حين يعود' },
+        { name: 'الخادم', text: 'Rust وaxum: قناة مباشرة لكل شخص بطابور له حد' },
+        { name: 'السجل', text: 'كل قناة قائمة تكبر فقط، والتعديلات والتفاعلات قيود فيها أيضاً' },
+        { name: 'الإشعارات', text: 'توقظ التطبيق المغلق لما يخص صاحبه' },
+        { name: 'PostgreSQL', text: 'يوزّع الأرقام ويخبر الخوادم الأخرى' },
+      ],
+      pictures: [
+        'أحد الاثنين كان بلا اتصال ثم عاد',
+        'انقطع الخط والكتابة مستمرة',
+        'رسالة صوتية تحتفظ بشكلها',
+        'بحث يجد الكلمات كما يكتبها الناس',
+      ],
+    },
+  },
+  sira: {
+    name: 'Sira',
+    short: 'Sira',
+    arabic: 'سيرة',
+    repos: {
+      api: `${github}/AI-Resume-Analyzer_backend`,
+      web: `${github}/AI-Resume-Analyzer_frontend`,
+    },
+    pictures: ['match', 'hidden', 'ranking', 'facts'],
+    proof: [
+      { lit: 70, of: 100, value: '70%', en: 'counting keywords', ar: 'عدّ الكلمات المفتاحية' },
+      { lit: 93, of: 100, value: '93%', en: 'Sira', ar: 'سيرة' },
+    ],
+    en: {
+      line: 'A CV score that shows its proof',
+      pitch:
+        'Sira compares a CV with a job advertisement. For each requirement it marks the line that proves it, says what that is worth, and adds it all up in front of you. Recruiters see their applicants in order, and without names if they want.',
+      form: 'A sheet of paper, stood upright, with a few lines marked in yellow.',
+      hard: {
+        title: 'A number that anybody can check',
+        text: [
+          'A PDF has no lines and no words, only letters with positions. Sira puts them together again, finds columns and side bars, and shows what a simple program would have read instead.',
+          'Claude may suggest a better wording. A checker that asks no model compares it with the CV, and every new number, name or skill stays locked until the person has confirmed it.',
+        ],
+      },
+      proof: 'Of 100 pairs of applicants, so many stood in the right order:',
+      facts: [
+        { value: '97.8%', text: 'of the skills it finds are really there, and it misses 1 in 100' },
+        { value: '304', text: 'skills with their other spellings and Arabic names' },
+        { value: '0', text: 'points for name, photo, age or nationality, and tests watch over it' },
+      ],
+      layers: [
+        { name: 'Browser', text: 'Vue and Nuxt: the CV, the marker and the sum side by side' },
+        { name: 'API', text: 'C# on .NET, with a queue for the files that people upload' },
+        {
+          name: 'Reading',
+          text: 'Strange files are opened in a process of their own that may die',
+        },
+        { name: 'Scoring', text: 'Rules and no model. The parts add up to exactly 100' },
+        {
+          name: 'PostgreSQL',
+          text: 'CVs that delete themselves on the day that the person has chosen',
+        },
+      ],
+      pictures: [
+        'A requirement, its points, and the line that proves it',
+        'White text that asks for 100 points is found',
+        'Forty applicants in order',
+        'New facts have to be confirmed first',
+      ],
+    },
+    ar: {
+      line: 'تقييم للسيرة الذاتية يُظهر دليله',
+      pitch:
+        'تقارن سيرة السيرة الذاتية بإعلان الوظيفة. تعلّم لكل شرط السطر الذي يثبته، وتقول كم يساوي، وتجمع كل ذلك أمامك. ويرى أصحاب التوظيف المتقدمين بالترتيب، وبلا أسماء إن أرادوا.',
+      form: 'ورقة واقفة عُلّمت بعض سطورها بالأصفر.',
+      hard: {
+        title: 'رقم يستطيع أي شخص أن يراجعه',
+        text: [
+          'ليس في ملف PDF سطور ولا كلمات، بل حروف لها مواضع. تجمعها سيرة من جديد وتجد الأعمدة والأشرطة الجانبية، وتُظهر ما كان سيقرؤه برنامج بسيط بدلاً من ذلك.',
+          'قد يقترح Claude صياغة أفضل. ويقارنها مدقق لا يسأل أي نموذج بالسيرة، فيبقى كل رقم أو اسم أو مهارة جديدة مقفلاً حتى يؤكده صاحبها.',
+        ],
+      },
+      proof: 'من كل 100 زوج من المتقدمين وقف هذا العدد بالترتيب الصحيح:',
+      facts: [
+        { value: '97.8%', text: 'من المهارات التي تجدها موجودة فعلاً، وتفوتها 1 من 100' },
+        { value: '304', text: 'مهارات بطرق كتابتها الأخرى وأسمائها العربية' },
+        { value: '0', text: 'نقاط للاسم أو الصورة أو العمر أو الجنسية، والاختبارات تراقب ذلك' },
+      ],
+      layers: [
+        { name: 'المتصفح', text: 'Vue وNuxt: السيرة وقلم التعليم والمجموع جنباً إلى جنب' },
+        { name: 'الخادم', text: 'C# على .NET، مع طابور للملفات التي يرفعها الناس' },
+        { name: 'القراءة', text: 'تُفتح الملفات الغريبة في عملية مستقلة لا يضر توقفها' },
+        { name: 'التقييم', text: 'قواعد بلا نموذج، ومجموع الأجزاء 100 تماماً' },
+        { name: 'PostgreSQL', text: 'سير تحذف نفسها في اليوم الذي اختاره صاحبها' },
+      ],
+      pictures: [
+        'شرط ونقاطه والسطر الذي يثبته',
+        'اكتُشف نص أبيض يطلب 100 نقطة',
+        'أربعون متقدماً بالترتيب',
+        'الحقائق الجديدة تحتاج إلى تأكيد أولاً',
+      ],
+    },
+  },
 };
 
 /** What the projects stand on. Every row was read from the dependencies and the code of the repositories. */
@@ -1086,6 +1353,8 @@ export interface Technology {
   ar?: string;
   used: 'all' | Slug[];
 }
+
+const REACT: Slug[] = SLUGS.filter((slug) => slug !== 'mizan' && slug !== 'sira');
 
 const PYTHON: Slug[] = [
   'muzayada',
@@ -1100,8 +1369,7 @@ const PYTHON: Slug[] = [
 ];
 
 export const TECHNOLOGIES: Technology[] = [
-  { name: 'TypeScript, React, Next.js', used: 'all' },
-  { name: 'Tailwind CSS, TanStack Query', used: 'all' },
+  { name: 'TypeScript', used: 'all' },
   { name: 'PostgreSQL', used: 'all' },
   { name: 'Docker, GitHub Actions', used: 'all' },
   {
@@ -1110,26 +1378,43 @@ export const TECHNOLOGIES: Technology[] = [
     ar: 'العربية والإنجليزية بالاتجاهين',
     used: 'all',
   },
+  { name: 'React, TanStack Query', used: REACT },
+  { name: 'Next.js', used: REACT.filter((slug) => slug !== 'majlis') },
+  { name: 'Tailwind CSS', used: SLUGS.filter((slug) => slug !== 'mizan') },
   { name: 'Python, FastAPI, SQLAlchemy', used: PYTHON },
+  { name: 'Java, Spring Boot, Angular', used: ['mizan'] },
+  { name: 'Rust, axum', used: ['majlis'] },
+  { name: 'C#, .NET, Vue, Nuxt', used: ['sira'] },
   {
     name: 'Property-based tests',
-    en: 'Property-based tests (Hypothesis)',
-    ar: 'اختبارات بخصائص عامة (Hypothesis)',
-    used: PYTHON,
+    en: 'Property-based tests',
+    ar: 'اختبارات بخصائص عامة',
+    used: [...PYTHON, 'mizan', 'majlis', 'sira'],
   },
   {
     name: 'Job queue',
     en: 'Job queue in the database',
     ar: 'طابور مهام داخل قاعدة البيانات',
-    used: PYTHON,
+    used: [...PYTHON, 'majlis', 'sira'],
   },
   {
     name: 'WebSockets',
-    used: ['sakan', 'muzayada', 'binaya', 'safha', 'hyperseo', 'radar', 'nisba', 'kashif', 'qanat'],
+    used: [
+      'sakan',
+      'muzayada',
+      'binaya',
+      'safha',
+      'hyperseo',
+      'radar',
+      'nisba',
+      'kashif',
+      'qanat',
+      'majlis',
+    ],
   },
   {
     name: 'Claude API',
-    used: ['sakan', 'binaya', 'sayyara', 'safha', 'hyperseo', 'radar', 'nisba', 'kashif'],
+    used: ['sakan', 'binaya', 'sayyara', 'safha', 'hyperseo', 'radar', 'nisba', 'kashif', 'sira'],
   },
   {
     name: 'NumPy and statistics',

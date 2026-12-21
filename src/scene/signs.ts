@@ -7,8 +7,21 @@ const PAGE = { width: 2048, height: 1024, row: 190, column: 512 };
 const PER_ROW = PAGE.width / PAGE.column;
 const BOARD = { y: PAGE.row * 3, width: 1024, height: 440 };
 
+/** The place of a name in the picture: three rows of four, and four more beside the board. */
+function cell(i: number): [x: number, y: number] {
+  if (i < PER_ROW * 3) return [(i % PER_ROW) * PAGE.column, Math.floor(i / PER_ROW) * PAGE.row];
+  const n = i - PER_ROW * 3;
+  return [BOARD.width + (n % 2) * PAGE.column, BOARD.y + Math.floor(n / 2) * PAGE.row];
+}
+
+/** The picture, and how wide each name is in it. */
+export interface Lettering {
+  texture: CanvasTexture;
+  widths: number[];
+}
+
 /** One picture with the names of all towers and the text of the board, drawn with the font of the page. */
-export function drawSigns(family: string): CanvasTexture {
+export function drawSigns(family: string, names: string[], board: [string, string]): Lettering {
   const canvas = document.createElement('canvas');
   canvas.width = PAGE.width;
   canvas.height = PAGE.height;
@@ -17,29 +30,31 @@ export function drawSigns(family: string): CanvasTexture {
   ink.textBaseline = 'middle';
   ink.fillStyle = '#fff';
   ink.font = `700 108px ${family}`;
-  SLUGS.forEach((slug, i) => {
-    const x = ((i % PER_ROW) + 0.5) * PAGE.column;
-    const y = (Math.floor(i / PER_ROW) + 0.5) * PAGE.row;
+  const most = PAGE.column - 24;
+  const widths = names.map((name) => Math.min(most, ink.measureText(name).width));
+  names.forEach((name, i) => {
+    const [left, top] = cell(i);
+    const [x, y] = [left + PAGE.column / 2, top + PAGE.row / 2];
     ink.save();
     ink.shadowColor = 'rgba(255, 255, 255, 0.5)';
     ink.shadowBlur = 30;
-    ink.fillText(TOWERS[slug].sign.text, x, y);
+    ink.fillText(name, x, y, most);
     ink.restore();
-    ink.fillText(TOWERS[slug].sign.text, x, y);
+    ink.fillText(name, x, y, most);
   });
   ink.font = `700 140px ${family}`;
-  ink.fillText('مشروعك هنا', BOARD.width / 2, BOARD.y + 140);
+  ink.fillText(board[0], BOARD.width / 2, BOARD.y + 140, BOARD.width - 60);
   ink.font = `600 88px ${family}`;
-  ink.fillText('Your project here', BOARD.width / 2, BOARD.y + 325);
+  ink.fillText(board[1], BOARD.width / 2, BOARD.y + 325, BOARD.width - 60);
 
   const texture = new CanvasTexture(canvas);
   texture.minFilter = LinearFilter;
   texture.generateMipmaps = false;
   texture.premultiplyAlpha = false;
-  return texture;
+  return { texture, widths };
 }
 
-export function signs(anchors: Record<Slug, Vec>, side: 1 | -1): BufferGeometry {
+export function signs(anchors: Record<Slug, Vec>, side: 1 | -1, widths: number[]): BufferGeometry {
   const position: number[] = [];
   const uv: number[] = [];
   const tint: number[] = [];
@@ -73,14 +88,13 @@ export function signs(anchors: Record<Slug, Vec>, side: 1 | -1): BufferGeometry 
   };
 
   SLUGS.forEach((slug, i) => {
-    const { x, z, sign } = TOWERS[slug];
+    const { x, z, sign, blocks } = TOWERS[slug];
     grid.at(x * side, z, TURN);
-    const from: [number, number] = [
-      (i % PER_ROW) * PAGE.column,
-      Math.floor(i / PER_ROW) * PAGE.row,
-    ];
-    const width = sign.width * 1.5;
-    const size: [number, number] = [width, (width * PAGE.row) / PAGE.column];
+    const from = cell(i);
+    // A long name gets smaller letters, so that it hardly hangs over the roof.
+    const roof = Math.max(3, blocks[blocks.length - 1].w) * 1.25;
+    const scale = Math.min((sign.width * 1.5) / PAGE.column, roof / widths[i]);
+    const size: [number, number] = [PAGE.column * scale, PAGE.row * scale];
     add(anchors[slug], size, from, [from[0] + PAGE.column, from[1] + PAGE.row], sign.colour, 0);
   });
   grid.at(PLOT.x * side, PLOT.z, TURN);

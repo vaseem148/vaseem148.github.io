@@ -21,7 +21,8 @@ export async function describe(locale: Locale, params: Params['params']): Promis
   const slug = (await params).slug as Slug;
   const project = PROJECTS[slug];
   const { line, pitch } = project[locale];
-  const title = `${project.name} ${project.arabic}: ${line}`;
+  const name = locale === 'ar' ? `${project.arabic} ${project.name}` : project.name;
+  const title = `${name}: ${line}`;
   return {
     title,
     description: pitch,

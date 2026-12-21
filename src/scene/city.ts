@@ -44,8 +44,10 @@ export interface CityOptions {
   /** Number of tests of each project, in the order of SLUGS. */
   windows: number[];
   rtl: boolean;
-  /** The font of the signs on the roofs. */
+  /** The font of the signs on the roofs, their names in the order of SLUGS, and the two lines of the empty plot. */
   family: string;
+  names: string[];
+  board: [string, string];
   /** Fewer pixels and cheaper mirrors for phones. */
   light: boolean;
   /** A fixed number of pixels per CSS pixel, for pictures. */
@@ -102,7 +104,7 @@ export class City {
   pace = 7;
 
   constructor(private options: CityOptions) {
-    const { canvas, rtl, family, light, sharpness } = options;
+    const { canvas, rtl, family, names, board, light, sharpness } = options;
     this.renderer = new WebGLRenderer({
       canvas,
       antialias: false,
@@ -122,7 +124,8 @@ export class City {
     if (sharpness) this.limits = [sharpness, sharpness];
     if (options.still) [this.shown, this.clock] = [1, 12];
 
-    this.model = buildCity(rtl ? -1 : 1);
+    const lettering = drawSigns(family, names, board);
+    this.model = buildCity(rtl ? -1 : 1, lettering.widths);
     const solids = this.model.solids;
     this.shared = {
       uSun: { value: new Vector3(0, 1, 0) },
@@ -168,7 +171,7 @@ export class City {
       uPick: { value: new Int32Array([-1, -1]) },
     });
     const matte = this.material(glsl.matteVertex, glsl.matteFragment);
-    this.texture = drawSigns(family);
+    this.texture = lettering.texture;
     const signs = this.material(
       glsl.signVertex,
       glsl.signFragment,
@@ -498,7 +501,7 @@ export class City {
     );
     this.beam.updateMatrixWorld();
 
-    const lane = ((t * 0.55 + 46) % 150) - 75;
+    const lane = ((t * 0.55 + 61) % 180) - 90;
     this.boat.scale.setScalar(0.82);
     this.boat.position.set(lane, 0.06 + Math.sin(t * 0.9) * 0.05, 24);
     this.boat.rotation.set(Math.sin(t * 0.7) * 0.02, -0.06, Math.sin(t * 0.8) * 0.015);
