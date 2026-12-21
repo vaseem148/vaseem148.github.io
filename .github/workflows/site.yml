@@ -38,11 +38,25 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     permissions:
+      actions: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # As long as Settings > Pages > Source is a branch, GitHub also publishes the README as a page.
+      # Whoever comes last wins, so this site waits for the other one.
+      - name: Let the page of the branch go first
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for _ in $(seq 60); do
+            open=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA&per_page=50" \
+              --jq '[.workflow_runs[] | select((.path | startswith("dynamic/pages")) and .status != "completed")] | length') || open=unknown
+            echo "still running: $open"
+            if [ "$open" = 0 ]; then break; fi
+            sleep 5
+          done
       - id: deployment
         uses: actions/deploy-pages@v4
