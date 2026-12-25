@@ -155,7 +155,11 @@ export function crown(
         m.box(0, h, 0.2, 3.2, 0.14, 1.1, '#cfd8d6');
         m.box(0, h + 0.14, 0.2, 3.2, 0.66, 0.8, '#8fe6df', 0.6);
         m.box(0, h + 0.8, 0.2, 3.2, 0.14, 1.1, '#cfd8d6');
-        anchors.bridges.push([m.point([-1.6, h + 0.46, 0.8]), m.point([1.6, h + 0.46, 0.8])]);
+        anchors.bridges.push({
+          from: m.point([-1.6, h + 0.46, 0.8]),
+          to: m.point([1.6, h + 0.46, 0.8]),
+          colour: '#aef7ef',
+        });
       }
       box(0, -0.4, 1.1, 0.9, 1.1);
       break;
@@ -240,7 +244,196 @@ export function crown(
       m.bar(pen(0.72), pen(1), 0.56, 0.5, '#24304f', 14);
       break;
     }
+    case 'makhzan': {
+      // Containers from the port, and the crane that puts them down.
+      const paint = ['#d98a2b', '#2f7d62', '#a9452f', '#e6dcc4', '#34677f'];
+      const bay = (i: number) => x - 4.4 + i * 2.2;
+      [3, 2, 3, 1, 2].forEach((high, i) => {
+        for (let level = 0; level < high; level++)
+          for (const row of [0, 1]) {
+            const colour = paint[(i * 2 + level + row * 3) % paint.length];
+            m.box(bay(i), y + level * 1.16, z - 0.7 - row * 1.9, 2.05, 1.1, 1.65, colour);
+          }
+      });
+      const red = '#c9482f';
+      for (const s of [-5.6, 5.6])
+        for (const foot of [-3.4, 1.4])
+          m.bar([x + s, y, z + foot], [x + s, y + 6.2, z - 1], 0.16, 0.13, red, 4);
+      m.box(x, y + 6, z - 1, 12.2, 0.55, 0.6, red);
+      m.box(bay(3), y + 5.4, z - 1, 1.1, 0.6, 1.1, '#f0efe9');
+      for (const s of [-0.8, 0.8])
+        m.bar([bay(3), y + 5.4, z - 1], [bay(3) + s, y + 4.1, z - 1], 0.03, 0.03, '#4a5154', 3);
+      m.box(bay(3), y + 3, z - 1, 2.05, 1.1, 1.65, paint[0]);
+      break;
+    }
+    case 'ratib':
+      // One salary on the other: every stack is higher than the one before.
+      box(0, -0.4, 5.8, 2.7, 3.6, '#f4f0fb');
+      [5, 8, 12].forEach((coins, i) => {
+        const [cx, cz] = [x - 1.95 + i * 1.95, z - 0.2 - (i % 2) * 0.5];
+        for (let n = 0; n < coins; n++) {
+          const at = cx + ((n * 5 + i * 3) % 4) * 0.035;
+          const low = y + 2.7 + n * 0.4;
+          const gold = n % 2 ? '#e3b44e' : '#bd8a2a';
+          m.bar([at, low, cz], [at, low + 0.35, cz], 0.94, 0.94, gold, 18, 0.14);
+        }
+      });
+      break;
+    case 'daftar': {
+      // The double line that is drawn under a final sum lies level on both sides.
+      const [left, right] = TOWERS.daftar.blocks;
+      const wide = right.x - left.x + right.w + 1.2;
+      const [debit, credit] = ['#d97a2b', '#3e74d6'];
+      m.box(0, y + 0.3, z, wide, 0.6, d + 0.5, debit, 0.7);
+      m.box(0, y + 1.4, z, wide, 0.6, d + 0.5, credit, 0.8);
+      for (let i = 0; i <= 8; i++)
+        m.box((i / 8 - 0.5) * (wide - 0.6), y + 0.9, z + d / 2 - 0.2, 0.12, 0.5, 0.12, '#5d6468');
+      // Every transfer is written twice: taken from one side, given to the other.
+      const [from, to] = [left.x + left.w / 2, right.x - right.w / 2];
+      for (const floor of [5, 11, 16, 23, 29]) {
+        const h = QUAY + LOBBY + floor * FLOOR;
+        m.bar([from, h, z + 1.2], [to, h, z + 1.2], 0.07, 0.07, '#e9dccb', 6, 0.5);
+        m.box(from + 0.1, h - 0.25, z + 1.2, 0.2, 0.5, 0.5, debit, 0.9);
+        m.box(to - 0.1, h - 0.25, z + 1.2, 0.2, 0.5, 0.5, credit, 1.1);
+        anchors.bridges.push({
+          from: m.point([from, h, z + 1.3]),
+          to: m.point([to, h, z + 1.3]),
+          colour: '#ffd9a8',
+        });
+      }
+      break;
+    }
+    case 'nida': {
+      // A microphone over the city. Its red light says that it listens.
+      const orange = '#ff8a4c';
+      const [cz, head] = [z - 0.4, y + 10.6];
+      box(0, -0.4, 5.6, 2.9, 3.4, '#d5dde4');
+      m.bar([x, y + 2.9, cz], [x, head - 2.5, cz], 0.65, 1.15, '#3a4550', 18);
+      m.bar([x, head - 2.5, cz], [x, head - 1.7, cz], 1.5, 1.9, orange, 22, 0.8);
+      ball(m, [x, head, cz], 2.35, ['#dfe5ea', '#9aa6b1']);
+      m.bar([x - 6.2, head, cz], [x + 6.2, head, cz], 0.05, 0.05, '#7d8893', 4);
+      // Its waves, one after the other.
+      [4.1, 5.2, 6.3].forEach((r, wave) => {
+        const reach = 0.72 - wave * 0.05;
+        const steps = 10;
+        for (const s of [-1, 1]) {
+          const on = (i: number): Vec => {
+            const angle = ((i / steps) * 2 - 1) * reach;
+            return [x + s * Math.cos(angle) * r, head + Math.sin(angle) * r, cz];
+          };
+          for (let i = 0; i < steps; i++) m.bar(on(i), on(i + 1), 0.13, 0.13, orange, 5, 0.7);
+          for (const i of [1, 5, 9])
+            lamps.push({ at: m.point(on(i)), colour: orange, size: 1.9, beat: -1 + wave * 0.16 });
+        }
+      });
+      lamps.push({ at: m.point([x, head + 2.6, cz]), colour: '#ff3b2e', size: 3, beat: -1.3 });
+      break;
+    }
+    case 'masroof': {
+      // Torn off at the top, as every receipt is. At its foot stands the bar code.
+      const paper = '#fbf5ee';
+      const tear = (from: Vec, along: Vec, out: Vec, teeth: number, wide: number) => {
+        const at = (u: number, h: number, thick: number): Vec => [
+          from[0] + along[0] * u - out[0] * thick,
+          y + 0.1 + h,
+          from[2] + along[2] * u - out[2] * thick,
+        ];
+        for (let i = 0; i < teeth; i++) {
+          const [a, b, c] = [i * wide, (i + 0.5) * wide, (i + 1) * wide];
+          m.triangle(at(a, 0, 0), at(c, 0, 0), at(b, 1.7, 0), paper, 0.16);
+          m.triangle(at(c, 0, 0.16), at(a, 0, 0.16), at(b, 1.7, 0.16), paper, 0.16);
+          m.quad(at(a, 0, 0.16), at(a, 0, 0), at(b, 1.7, 0), at(b, 1.7, 0.16), paper, 0.16);
+          m.quad(at(b, 1.7, 0.16), at(b, 1.7, 0), at(c, 0, 0), at(c, 0, 0.16), paper, 0.16);
+        }
+      };
+      const [l, r, f, b] = [x - w / 2, x + w / 2, z + d / 2, z - d / 2];
+      tear([l, 0, f], [1, 0, 0], [0, 0, 1], 5, w / 5);
+      tear([l, 0, b], [0, 0, 1], [-1, 0, 0], 2, d / 2);
+      tear([r, 0, f], [0, 0, -1], [1, 0, 0], 2, d / 2);
+      tear([r, 0, b], [-1, 0, 0], [0, 0, -1], 5, w / 5);
+      // The sum, with a line above and below it.
+      for (const floor of [8, 9])
+        m.box(x, QUAY + LOBBY + floor * FLOOR + 0.02, f + 0.03, w, 0.26, 0.12, '#f0506e', 0.5);
+      m.box(x, QUAY + 0.2, f + 0.5, 7.4, 1.25, 0.08, paper, 0.3);
+      let at = x - 3.3;
+      for (const bar of [2, 1, 3, 1, 1, 2, 4, 1, 2, 1, 3, 2, 1, 1, 4, 2, 1, 3, 1, 2]) {
+        m.box(at + bar * 0.05, QUAY + 0.34, f + 0.56, bar * 0.1, 0.96, 0.06, '#26222a');
+        at += bar * 0.1 + 0.15;
+      }
+      break;
+    }
+    case 'thaman': {
+      // The price tag of the shelf below.
+      const yellow = '#ffd21f';
+      const [low, high, front, thick] = [y + 4.2, y + 8.4, z + 0.2, 0.4];
+      box(0, -0.4, 7, 2.5, 4.4, '#8794a1');
+      for (const s of [-1.8, 2.6])
+        m.bar([x + s, y + 2.5, z], [x + s, low + 0.3, z], 0.16, 0.16, '#39424c', 6);
+      const middle = (low + high) / 2;
+      const edge: [number, number][] = [
+        [x - 5, middle],
+        [x - 3.2, low],
+        [x + 4.4, low],
+        [x + 4.4, high],
+        [x - 3.2, high],
+      ];
+      edge.forEach(([ax, ay], i) => {
+        const [bx, by] = edge[(i + 1) % edge.length];
+        const centre: [number, number] = [x + 0.5, middle];
+        m.triangle([...centre, front], [ax, ay, front], [bx, by, front], yellow, 0.75);
+        const back = front - thick;
+        m.triangle([...centre, back], [bx, by, back], [ax, ay, back], yellow, 0.75);
+        m.quad([ax, ay, back], [bx, by, back], [bx, by, front], [ax, ay, front], '#d8ad12', 0.3);
+      });
+      m.bar([x - 3.7, middle, front], [x - 3.7, middle, front + 0.04], 0.42, 0.42, '#39424c', 14);
+      price(m, [x - 2.5, low + 0.75, front + 0.03], '2495');
+      break;
+    }
   }
+}
+
+/** A round head of woven wire. */
+function ball(m: Shape, [x, y, z]: Vec, radius: number, [one, two]: [string, string]) {
+  const [rings, sides] = [12, 22];
+  const on = (r: number, i: number): Vec => {
+    const [a, b] = [(r / rings) * Math.PI, (i / sides) * Math.PI * 2];
+    const wide = Math.sin(a) * radius;
+    return [x + Math.sin(b) * wide, y - Math.cos(a) * radius, z + Math.cos(b) * wide];
+  };
+  for (let r = 0; r < rings; r++)
+    for (let i = 0; i < sides; i++)
+      m.quad(on(r, i), on(r, i + 1), on(r + 1, i + 1), on(r + 1, i), (r + i) % 2 ? one : two, 0.22);
+}
+
+/** Four digits as an electronic label shows them; the last two are small, as prices are written. */
+function price(m: Shape, [x, y, z]: Vec, digits: string) {
+  // The seven bars of each digit: top, right above, right below, bottom, left below, left above, middle.
+  const bars: Record<string, string> = {
+    2: '1101101',
+    4: '0110011',
+    5: '1011011',
+    9: '1111011',
+  };
+  let left = x;
+  [...digits].forEach((digit, i) => {
+    const size = i < 2 ? 1 : 0.56;
+    const [wide, high, t] = [1.15 * size, 2.7 * size, 0.3 * size];
+    const foot = y + 2.7 - high;
+    const half = high / 2;
+    const place: [number, number, number, number][] = [
+      [wide / 2, high - t, wide, t],
+      [wide - t / 2, half, t, half],
+      [wide - t / 2, 0, t, half],
+      [wide / 2, 0, wide, t],
+      [t / 2, 0, t, half],
+      [t / 2, half, t, half],
+      [wide / 2, half - t / 2, wide, t],
+    ];
+    place.forEach(([dx, dy, w, h], bar) => {
+      if (bars[digit][bar] === '1') m.box(left + dx, foot + dy, z, w, h, 0.05, '#1f262e');
+    });
+    left += wide + 0.5 * size + (i === 1 ? 0.12 : 0);
+  });
 }
 
 /** The dish turns, so it is a mesh of its own around its centre. */

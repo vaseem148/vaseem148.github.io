@@ -1344,6 +1344,526 @@ export const PROJECTS: Record<Slug, Project> = {
       ],
     },
   },
+  makhzan: {
+    name: 'Makhzan',
+    short: 'Makhzan',
+    arabic: 'مخزن',
+    repos: {
+      api: `${github}/inventory-management-system-be`,
+      web: `${github}/inventory-management-system-fe`,
+    },
+    pictures: ['dashboard', 'forecast', 'phones', 'dashboard-ar'],
+    proof: [{ lit: 67, of: 100 }],
+    en: {
+      line: 'Stock that is right, even when everybody takes at once',
+      pitch:
+        'The stock of a food distributor in Dubai with three warehouses: buying, picking, transfers, counts, expiry dates, and what will be needed next. Nobody types over a number. Every change is a move from one place to another, and the books can prove each unit.',
+      form: 'A storehouse, broad and deep, with containers on the roof and a crane that stacks them. Makhzan means storehouse.',
+      hard: {
+        title: 'Two pickers, one last carton',
+        text: [
+          'Two people take the last carton at the same moment. A scanner loses its connection and sends a receipt twice. After a few months nobody trusts the numbers any more, and people count by hand again.',
+          'So Makhzan keeps one list of moves that only grows, and the database refuses a shelf below zero. Everybody who changes stock takes the locks in the same order, so nobody waits in a circle. A second try gets the first answer, so nothing is booked twice.',
+        ],
+      },
+      proof:
+        '24 workers moved the same 1,600 units at the same moment, 40 rounds each. 642 changes went through (67 of 100), 318 were refused because there was not enough, and no shelf fell below zero.',
+      facts: [
+        {
+          value: '273,830',
+          text: 'moves in the demo, and the value of the stock is right to the fils',
+        },
+        { value: '471', text: 'forecasts every night, and they know when Ramadan begins' },
+        { value: '28', text: 'days that no model has seen decide how good a forecast is' },
+      ],
+      layers: [
+        {
+          name: 'Browser',
+          text: 'SvelteKit: pages for the office, and a phone mode that scans and works offline',
+        },
+        { name: 'API', text: 'Go, with a contract from which the types of the web app are made' },
+        {
+          name: 'Ledger',
+          text: 'Moves that never change, and a cost that travels with the goods',
+        },
+        { name: 'Jobs', text: 'The forecast at two in the morning, and what is about to expire' },
+        { name: 'PostgreSQL', text: 'Refuses a changed move and a shelf below zero' },
+      ],
+      pictures: [
+        'The morning: what is low, what expires, what is waiting',
+        'What will be sold, with the jump when Ramadan begins',
+        'Picking and counting on a phone, also without a connection',
+        'The same page in Arabic',
+      ],
+    },
+    ar: {
+      line: 'مخزون صحيح حتى حين يأخذ الجميع في اللحظة نفسها',
+      pitch:
+        'مخزون موزّع أغذية في دبي بثلاثة مستودعات: الشراء والتجهيز والنقل والجرد وتواريخ الصلاحية وما سيلزم لاحقاً. لا يكتب أحد فوق رقم، فكل تغيير حركة من مكان إلى آخر، والدفاتر تثبت كل وحدة.',
+      form: 'مستودع عريض عميق، على سطحه حاويات ورافعة ترصّها. وهذا معنى الاسم.',
+      hard: {
+        title: 'عاملان وكرتونة أخيرة',
+        text: [
+          'يأخذ شخصان الكرتونة الأخيرة في اللحظة نفسها. ويفقد ماسح اتصاله فيرسل الاستلام مرتين. وبعد بضعة أشهر لا يثق أحد بالأرقام، ويعود الناس إلى العدّ باليد.',
+          'لذلك يحتفظ مخزن بقائمة حركات تكبر فقط، وترفض قاعدة البيانات رفاً تحت الصفر. وكل من يغيّر المخزون يأخذ الأقفال بالترتيب نفسه، فلا ينتظر أحد في دائرة. والمحاولة الثانية تتلقى الجواب الأول، فلا يُقيَّد شيء مرتين.',
+        ],
+      },
+      proof:
+        'حرّك 24 عاملاً الوحدات نفسها، وعددها 1,600، في اللحظة نفسها وعلى 40 جولة لكل منهم. مرّ 642 تغييراً (67 من كل 100)، ورُفض 318 لأن الكمية لا تكفي، ولم ينزل رف تحت الصفر.',
+      facts: [
+        { value: '273,830', text: 'حركة في العرض، وقيمة المخزون صحيحة حتى الفلس' },
+        { value: '471', text: 'توقعاً كل ليلة، وكلها تعرف متى يبدأ رمضان' },
+        { value: '28', text: 'يوماً لم يرها أي نموذج تحكم على جودة التوقع' },
+      ],
+      layers: [
+        {
+          name: 'المتصفح',
+          text: 'SvelteKit: صفحات للمكتب، ووضع هاتف يمسح الرموز ويعمل بلا اتصال',
+        },
+        { name: 'الخادم', text: 'Go، مع عقد تُولَّد منه أنواع تطبيق الويب' },
+        { name: 'الدفتر', text: 'حركات لا تتغير أبداً، وكلفة تسافر مع البضاعة' },
+        { name: 'المهام', text: 'التوقع في الثانية فجراً، وما أوشكت صلاحيته على الانتهاء' },
+        { name: 'PostgreSQL', text: 'يرفض تغيير حركة سابقة ورفاً تحت الصفر' },
+      ],
+      pictures: [
+        'الصباح: ما نقص، وما تنتهي صلاحيته، وما ينتظر',
+        'ما سيُباع، مع القفزة حين يبدأ رمضان',
+        'التجهيز والجرد على الهاتف، حتى بلا اتصال',
+        'الصفحة نفسها بالعربية',
+      ],
+    },
+  },
+  ratib: {
+    name: 'Ratib',
+    short: 'Ratib',
+    arabic: 'راتب',
+    repos: {
+      api: `${github}/uae-payroll-system-be`,
+      web: `${github}/uae-payroll-system-fe`,
+    },
+    pictures: ['explained', 'run', 'service', 'run-ar'],
+    proof: [{ lit: 25, of: 25 }],
+    en: {
+      line: 'A payslip that explains every number',
+      pitch:
+        'Payroll for companies in the UAE: allowances, overtime, leave, end-of-service pay, and the salary file for the bank. Touch any number on a payslip and you see the formula, what went into it, and the rule behind it.',
+      form: 'Coins on the roof, each stack higher than the one before. Ratib means salary.',
+      hard: {
+        title: 'Almost right is wrong',
+        text: [
+          'Somebody joins on the 17th. A sick leave turns to half pay on its sixteenth day. Two hours of overtime fall on Eid. Each is a small formula, and every spreadsheet gets one of them wrong now and then.',
+          'Ratib counts in exact decimals and never in floating point. Whoever prepared a month cannot approve it, and once it is paid and locked, the database itself refuses to change it. A raise that comes late is paid as a difference in the next month.',
+        ],
+      },
+      proof:
+        '18 payslips and 7 final settlements were worked out a second time, by another program in another language. All 25 agree to the fils.',
+      facts: [
+        { value: '23', text: 'checks on every month before somebody else may approve it' },
+        {
+          value: '0',
+          text: 'numbers of the law in the code: rules are data, each with its source',
+        },
+        { value: 'Rust', text: 'on the server, and as WebAssembly in the browser too' },
+      ],
+      layers: [
+        { name: 'Browser', text: 'Leptos: Rust that runs in the browser as WebAssembly' },
+        { name: 'API', text: 'Rust and axum, with a table in the tests of who may see what' },
+        {
+          name: 'Engine',
+          text: 'One pure function makes a payslip, and every line carries its explanation',
+        },
+        { name: 'Jobs', text: 'PDFs, letters and imports wait in a queue, each done exactly once' },
+        {
+          name: 'PostgreSQL',
+          text: 'Locks a paid month, and keeps a chain of hashes over who did what',
+        },
+      ],
+      pictures: [
+        'A number, opened: the formula, what went in, and the rule',
+        'A month on its way from calculated to paid',
+        'What somebody is owed if they leave on a given day',
+        'The same month in Arabic',
+      ],
+    },
+    ar: {
+      line: 'قسيمة راتب تشرح كل رقم فيها',
+      pitch:
+        'رواتب الشركات في الإمارات: البدلات والعمل الإضافي والإجازات ومكافأة نهاية الخدمة وملف الرواتب للبنك. المس أي رقم في القسيمة لترى المعادلة وما دخل فيها والقاعدة التي وراءها.',
+      form: 'على السطح أعمدة من النقود، كل منها أعلى من الذي قبله: راتب شهر بعد شهر.',
+      hard: {
+        title: 'الصحيح تقريباً خطأ',
+        text: [
+          'يلتحق موظف في السابع عشر من الشهر. وتصبح إجازة مرضية بنصف أجر في يومها السادس عشر. وتقع ساعتا عمل إضافي في العيد. كل منها معادلة صغيرة، وكل جدول بيانات يخطئ في إحداها بين حين وآخر.',
+          'يحسب راتب بأرقام عشرية دقيقة لا بالفاصلة العائمة. ومن أعدّ الشهر لا يستطيع اعتماده، وبعد الدفع والإقفال ترفض قاعدة البيانات نفسها أي تغيير. أما الزيادة المتأخرة فتُدفع فرقاً في الشهر التالي.',
+        ],
+      },
+      proof:
+        'حُسبت 18 قسيمة و7 تسويات نهائية مرة ثانية ببرنامج آخر وبلغة برمجة أخرى، فتطابقت كلها، وعددها 25، حتى الفلس.',
+      facts: [
+        { value: '23', text: 'فحصاً لكل شهر قبل أن يعتمده شخص آخر' },
+        { value: '0', text: 'أرقام من القانون داخل الشيفرة: القواعد بيانات ولكل منها مصدرها' },
+        { value: 'Rust', text: 'على الخادم، وفي المتصفح أيضاً بصيغة WebAssembly' },
+      ],
+      layers: [
+        { name: 'المتصفح', text: 'Leptos: شيفرة Rust تعمل في المتصفح بصيغة WebAssembly' },
+        { name: 'الخادم', text: 'Rust وaxum، مع جدول في الاختبارات يحدد من يرى ماذا' },
+        { name: 'المحرك', text: 'دالة واحدة صافية تصنع القسيمة، وكل سطر يحمل شرحه' },
+        { name: 'المهام', text: 'ملفات PDF والخطابات والاستيراد في طابور، وكل منها مرة واحدة' },
+        { name: 'PostgreSQL', text: 'يقفل الشهر المدفوع، ويحفظ سلسلة بصمات لمن فعل ماذا' },
+      ],
+      pictures: [
+        'رقم مفتوح: المعادلة وما دخل فيها والقاعدة',
+        'شهر في طريقه من الحساب إلى الدفع',
+        'ما يستحقه الموظف إن غادر في يوم معيّن',
+        'الشهر نفسه بالعربية',
+      ],
+    },
+  },
+  daftar: {
+    name: 'Daftar',
+    short: 'Daftar',
+    arabic: 'دفتر',
+    repos: {
+      api: `${github}/High-Frequency-Ledger-Double-Entry-Accounting-Core-BE`,
+      web: `${github}/High-Frequency-Ledger-Double-Entry-Accounting-Core-FE`,
+    },
+    pictures: ['overview', 'past', 'plug', 'overview-ar'],
+    proof: [{ lit: 48, of: 48 }],
+    en: {
+      line: 'A ledger that is fast and forgets nothing',
+      pitch:
+        'The place where a payments company would keep its money. Every transfer takes from one account and gives to another, once, and the answer comes only when it is on the disk. Around it stands the accounting: journal, bank matching, five currencies, and months that are sealed.',
+      form: 'Two towers of exactly the same height, because the two sides of a ledger are equal at every moment. On top lies the double line that is drawn under a final sum.',
+      hard: {
+        title: 'A hundred dirhams, spent twice',
+        text: [
+          'A wallet holds 100 dirhams, and two payments of 80 arrive in the same millisecond. A third one is sent twice, because the phone lost its connection. With a balance that everybody changes, all of them wait for one row, and one day the balance is wrong.',
+          'In Daftar one thread decides about everything, one after the other, in memory, so there is nothing to lock. It writes thousands of transfers to its log with one sync, and only then it answers. Each record carries the hash of the one before, so nobody can change the past unseen.',
+        ],
+      },
+      proof:
+        'Each window is a thousand power cuts in a simulation that aims at the worst moments. After all 48,000 of them, every transfer that had been answered was still there.',
+      facts: [
+        { value: '338,618', text: 'transfers a second on one laptop, each of them on the disk' },
+        {
+          value: '13.8 million',
+          text: 'requests in that simulation, compared with a second, simple ledger',
+        },
+        { value: '3.7 s', text: 'to stand up again with 5 million transfers after a power cut' },
+      ],
+      layers: [
+        { name: 'Browser', text: 'SolidStart: a console that shows the money while it moves' },
+        { name: 'API', text: 'Rust and axum: JSON to read, a binary format for speed' },
+        { name: 'PostgreSQL', text: 'Only a copy, for lists, reports, the journal and the bank' },
+        { name: 'Engine', text: 'One thread, all accounts in memory, no locks' },
+        { name: 'Log', text: 'The truth: checksums, a chain of hashes, one sync for thousands' },
+      ],
+      pictures: [
+        'Money in motion: every transfer is written on both sides',
+        'An account as it was at any moment',
+        'Pull the plug yourself, and count what is still there',
+        'The same page in Arabic',
+      ],
+    },
+    ar: {
+      line: 'دفتر سريع لا ينسى شيئاً',
+      pitch:
+        'المكان الذي تحفظ فيه شركة مدفوعات أموالها. كل تحويل يأخذ من حساب ويعطي حساباً آخر، مرة واحدة، ولا يأتي الجواب إلا بعد كتابته على القرص. وحوله المحاسبة: اليومية ومطابقة البنك وخمس عملات وأشهر تُختم.',
+      form: 'برجان بالارتفاع نفسه تماماً، لأن طرفي الدفتر متساويان في كل لحظة. وفوقهما الخط المزدوج الذي يُرسم تحت المجموع النهائي.',
+      hard: {
+        title: 'مئة درهم تُصرف مرتين',
+        text: [
+          'في محفظة 100 درهم، وتصل دفعتان بقيمة 80 في اللحظة نفسها. وتُرسل ثالثة مرتين لأن الهاتف فقد اتصاله. فإن كان الجميع يغيّرون رصيداً واحداً وقفوا كلهم في انتظار صف واحد، وصار الرصيد خاطئاً ذات يوم.',
+          'في دفتر يقرر خيط تنفيذ واحد كل شيء بالترتيب وفي الذاكرة، فلا شيء يحتاج إلى قفل. ويثبّت آلاف التحويلات في سجله على القرص دفعة واحدة، وعندها فقط يجيب. ويحمل كل قيد بصمة الذي قبله، فلا يغيّر أحد الماضي خفية.',
+        ],
+      },
+      proof:
+        'كل نافذة ألف انقطاع للكهرباء في محاكاة تستهدف أسوأ اللحظات. وبعدها كلها، وعددها 48,000، بقي كل تحويل سبق الجواب عنه في مكانه.',
+      facts: [
+        { value: '338,618', text: 'تحويلاً في الثانية على حاسوب محمول واحد، وكلها على القرص' },
+        { value: '13.8 مليون', text: 'طلب في تلك المحاكاة، قورنت بدفتر ثانٍ بسيط' },
+        { value: '3.7 ثانية', text: 'ليعود إلى العمل بخمسة ملايين تحويل بعد انقطاع الكهرباء' },
+      ],
+      layers: [
+        { name: 'المتصفح', text: 'SolidStart: لوحة تُظهر المال وهو يتحرك' },
+        { name: 'الخادم', text: 'Rust وaxum: صيغة JSON للقراءة وصيغة ثنائية للسرعة' },
+        { name: 'PostgreSQL', text: 'نسخة فقط للقوائم والتقارير واليومية والبنك' },
+        { name: 'المحرك', text: 'خيط واحد وكل الحسابات في الذاكرة وبلا أقفال' },
+        { name: 'السجل', text: 'الحقيقة: أرقام تحقق وسلسلة بصمات وتثبيت واحد لآلاف القيود' },
+      ],
+      pictures: [
+        'المال في حركة: كل تحويل يُكتب في الطرفين',
+        'حساب كما كان في أي لحظة',
+        'افصل الكهرباء بنفسك ثم عُدّ ما بقي',
+        'الصفحة نفسها بالعربية',
+      ],
+    },
+  },
+  nida: {
+    name: 'Nida',
+    short: 'Nida',
+    arabic: 'نداء',
+    repos: {
+      api: `${github}/Voice-First-Multimodal-Dispatch-Booking-Agent-BE`,
+      web: `${github}/Voice-First-Multimodal-Dispatch-Booking-Agent-FE`,
+    },
+    pictures: ['board', 'sentence', 'takeover', 'arabic'],
+    proof: [{ lit: 1, of: 20 }],
+    en: {
+      line: 'Say what is broken, and somebody is on the way',
+      pitch:
+        'Home repairs and roadside help in Dubai, booked by talking. Nida understands English and the Arabic of the Gulf, names a price with VAT, waits for a yes, and sends a van. A dispatcher sees every conversation and can step in at any moment.',
+      form: 'The highest tower, because it has the most tests. At the top stands a microphone, for nida means a call.',
+      hard: {
+        title: 'A yes is a contract',
+        text: [
+          'People change their mind in the middle of a sentence, say yes twice, or lose the connection right after it. And a model that talks well may promise something that does not exist.',
+          'So the part that talks decides nothing. Twelve tools know what is free and what it costs, and only an offer that was shown can be booked. The yes takes the price and the van in one step. If the program dies between the booking and the answer, there is still one booking and one answer.',
+        ],
+      },
+      proof: 'The same yes arrives twenty times at the same moment. One booking is made.',
+      facts: [
+        {
+          value: '852',
+          text: 'sentences the way people write them, half of them Arabic, all understood',
+        },
+        {
+          value: '593',
+          text: 'sentences about danger: it never misses a fire, and a question about a fire alarm is no fire',
+        },
+        { value: '2', text: 'brains behind the same tools: rules that cost nothing, or Claude' },
+      ],
+      layers: [
+        {
+          name: 'App',
+          text: 'Flutter: customers, technicians and dispatchers, on the phone and in the browser',
+        },
+        { name: 'Live', text: 'Phoenix channels: what happens is on every screen at once' },
+        {
+          name: 'Conversation',
+          text: 'Elixir: a process for each one. If it dies, the conversation goes on',
+        },
+        {
+          name: 'Dispatch',
+          text: 'Who can be there first, and a plan of the day with less driving',
+        },
+        { name: 'PostgreSQL', text: 'Forbids that two customers get the same van' },
+      ],
+      pictures: [
+        'The board: every promise, every van, every conversation',
+        'One sentence, a price, a yes, and a van on the way',
+        'A person takes over in the middle of a conversation',
+        'In the Arabic of the Gulf, and the day of a technician',
+      ],
+    },
+    ar: {
+      line: 'قل ما تعطّل، ويأتيك من يصلحه',
+      pitch:
+        'إصلاحات المنزل والمساعدة على الطريق في دبي، تُحجز بالكلام. يفهم نداء الإنجليزية ولهجة الخليج، ويذكر السعر شاملاً الضريبة، وينتظر كلمة نعم ثم يرسل سيارة. ويرى المنسّق كل محادثة ويستطيع أن يتدخل في أي لحظة.',
+      form: 'أعلى الأبراج لأن اختباراته هي الأكثر. وفي قمته ميكروفون يلتقط النداء.',
+      hard: {
+        title: 'كلمة نعم عقد',
+        text: [
+          'يغيّر الناس رأيهم في منتصف الجملة، أو يقولون نعم مرتين، أو ينقطع اتصالهم بعدها مباشرة. والنموذج الذي يحسن الكلام قد يعد بما لا وجود له.',
+          'لذلك لا يقرر الجزء المتكلم شيئاً. اثنتا عشرة أداة تعرف المتاح وثمنه، ولا يُحجز إلا عرض سبق أن ظهر. وكلمة نعم تأخذ السعر والسيارة في خطوة واحدة. وإن توقف البرنامج بين الحجز والجواب بقي حجز واحد وجواب واحد.',
+        ],
+      },
+      proof: 'تصل كلمة نعم نفسها عشرين مرة في اللحظة نفسها، فيُنشأ حجز واحد.',
+      facts: [
+        { value: '852', text: 'جملة كما يكتبها الناس، نصفها بالعربية، وكلها مفهومة' },
+        {
+          value: '593',
+          text: 'جملة عن الخطر: لا يفوته حريق، والسؤال عن جهاز إنذار الحريق ليس حريقاً',
+        },
+        { value: '2', text: 'من العقول خلف الأدوات نفسها: قواعد بلا كلفة، أو Claude' },
+      ],
+      layers: [
+        { name: 'التطبيق', text: 'Flutter: للعملاء والفنيين والمنسّقين، على الهاتف وفي المتصفح' },
+        { name: 'المباشر', text: 'قنوات Phoenix: ما يحدث يظهر على كل الشاشات في الحال' },
+        { name: 'المحادثة', text: 'Elixir: عملية لكل محادثة، والمحادثة تبقى وإن انتهت عمليتها' },
+        { name: 'التوزيع', text: 'من يصل أولاً، وخطة لليوم بقيادة أقل' },
+        { name: 'PostgreSQL', text: 'يمنع أن يحصل عميلان على السيارة نفسها' },
+      ],
+      pictures: [
+        'اللوحة: كل موعد وكل سيارة وكل محادثة',
+        'جملة وسعر وكلمة نعم وسيارة في الطريق',
+        'شخص يتولى الأمر في منتصف المحادثة',
+        'بلهجة الخليج، ويوم الفني',
+      ],
+    },
+  },
+  masroof: {
+    name: 'Masroof',
+    short: 'Masroof',
+    arabic: 'مصروف',
+    repos: {
+      api: `${github}/expense-management-system-be`,
+      web: `${github}/expense-management-system-fe`,
+    },
+    pictures: ['approvals', 'phones', 'cards', 'vat'],
+    proof: [{ lit: 80, of: 100 }],
+    en: {
+      line: 'Photograph a receipt, and the rest fills itself in',
+      pitch:
+        'The expenses of a consulting company in Dubai. The server reads the receipt, says in one sentence what is wrong with it before anything is handed in, finds the card payment that belongs to it, and the VAT that can be claimed back.',
+      form: 'A long white receipt, torn off at the top, with a bar code at the foot and two lines around the sum.',
+      hard: {
+        title: 'Which payment is this?',
+        text: [
+          'The bank says MARINA GRID HTL DXB, and the receipt says Marina Grid Hotel. There is a tip, another currency, or the same tea at the same price every day. One wrong pair makes the next one wrong too.',
+          'So Masroof looks at all open payments and receipts of a person together and takes the best set of pairs. Only what is sure is put together by itself, the rest is a question. What somebody has taken apart never comes back, and nobody approves their own claim, not even an administrator.',
+        ],
+      },
+      proof:
+        'When Masroof names a range for the end of the month and calls it 80% likely, the month ends inside about 80 times out of 100. That was tested on ten thousand made-up companies.',
+      facts: [
+        { value: '2 s', text: 'from the photo to shop, day, sum and VAT, without any cloud' },
+        { value: '8 s', text: 'to change your mind, because a sent approval cannot come back' },
+        { value: '6 × 7', text: 'payments and receipts: every possible set of pairs was tried' },
+      ],
+      layers: [
+        { name: 'App', text: 'React Native and Expo: one code for the phone and the browser' },
+        { name: 'API', text: 'Kotlin and Ktor: a contract refuses whatever does not fit' },
+        {
+          name: 'Core',
+          text: 'Rules, VAT and matching in plain Kotlin, without a database or a clock',
+        },
+        { name: 'Reading', text: 'Tesseract inside the server, and Claude if there is a key' },
+        { name: 'PostgreSQL', text: 'One definition for every sum, one payment for every receipt' },
+      ],
+      pictures: [
+        'Four clean claims with one tap, and two that need a look',
+        'From the photo to the claim, and the home page in Arabic',
+        'Card payments that found their receipts by themselves',
+        'The VAT that can be claimed back, and why the rest cannot',
+      ],
+    },
+    ar: {
+      line: 'صوّر الإيصال، والباقي يملأ نفسه',
+      pitch:
+        'مصروفات شركة استشارات في دبي. يقرأ الخادم الإيصال، ويقول في جملة واحدة ما الخطأ فيه قبل تقديمه، ويجد دفعة البطاقة التي تخصه، والضريبة التي يمكن استردادها.',
+      form: 'إيصال أبيض طويل ممزق من أعلاه، في أسفله رمز شريطي، وحول المجموع خطان.',
+      hard: {
+        title: 'لأي دفعة هذا الإيصال؟',
+        text: [
+          'يقول البنك MARINA GRID HTL DXB، ويقول الإيصال Marina Grid Hotel. وهناك إكرامية أو عملة أخرى، أو الشاي نفسه بالسعر نفسه كل يوم. وزوج واحد خاطئ يجعل التالي خاطئاً أيضاً.',
+          'لذلك ينظر مصروف إلى كل دفعات الشخص وإيصالاته المفتوحة معاً ويأخذ أفضل مجموعة من الأزواج. ولا يجمع وحده إلا ما هو أكيد، والباقي سؤال. وما فصله شخص لا يعود أبداً، ولا أحد يعتمد مطالبته بنفسه، ولا حتى مسؤول النظام.',
+        ],
+      },
+      proof:
+        'حين يذكر مصروف مدى لنهاية الشهر ويقول إن احتماله 80%، ينتهي الشهر داخله نحو 80 مرة من كل 100. واختُبر ذلك على عشرة آلاف شركة مُختلَقة.',
+      facts: [
+        { value: 'ثانيتان', text: 'من الصورة إلى المتجر واليوم والمجموع والضريبة، بلا أي سحابة' },
+        { value: '8 ثوانٍ', text: 'لتغيّر رأيك، لأن الاعتماد المُرسَل لا يعود' },
+        { value: '6 × 7', text: 'دفعات وإيصالات: جُرّبت كل مجموعة أزواج ممكنة' },
+      ],
+      layers: [
+        { name: 'التطبيق', text: 'React Native وExpo: شيفرة واحدة للهاتف والمتصفح' },
+        { name: 'الخادم', text: 'Kotlin وKtor: عقد يرفض كل ما لا يطابقه' },
+        {
+          name: 'النواة',
+          text: 'القواعد والضريبة والمطابقة بلغة Kotlin، بلا قاعدة بيانات ولا ساعة',
+        },
+        { name: 'القراءة', text: 'Tesseract داخل الخادم، وClaude إن وُجد مفتاح' },
+        { name: 'PostgreSQL', text: 'تعريف واحد لكل مجموع، ودفعة واحدة لكل إيصال' },
+      ],
+      pictures: [
+        'أربع مطالبات سليمة بلمسة، واثنتان تحتاجان إلى نظرة',
+        'من الصورة إلى المطالبة، والصفحة الرئيسية بالعربية',
+        'دفعات بطاقات وجدت إيصالاتها وحدها',
+        'الضريبة التي تُسترد، ولماذا لا يُسترد الباقي',
+      ],
+    },
+  },
+  thaman: {
+    name: 'Thaman',
+    short: 'Thaman',
+    arabic: 'ثمن',
+    repos: {
+      api: `${github}/Dynamic-Pricing-Inventory-Balancing-Engine-be-`,
+      web: `${github}/Dynamic-Pricing-Inventory-Balancing-Engine-fe-`,
+    },
+    pictures: ['shelf', 'prices', 'stock', 'truth'],
+    proof: [
+      { lit: 31, of: 100, value: '31%', en: 'a plain regression', ar: 'انحدار بسيط' },
+      { lit: 89, of: 100, value: '89%', en: 'Thaman', ar: 'ثمن' },
+    ],
+    en: {
+      line: 'Prices that learn every night, and say why',
+      pitch:
+        'The pricing desk of a supermarket chain with 20 stores, one week before Ramadan. Thaman learns how people react to a price, proposes the next one with its reason, takes a little off what is about to go off, and sends lorries from full stores to empty ones. People decide.',
+      form: 'A dark house that holds up a price tag. Thaman means price.',
+      hard: {
+        title: 'How sure is it?',
+        text: [
+          'A manager raises prices when people want more. Whoever only compares prices and sales then learns that dear goods sell better. And whoever looks at an experiment every day will find a winner sooner or later, even if there is none.',
+          'So Thaman learns only from price changes that had nothing to do with demand, and always says how sure it is. The customers are simulated, which has one advantage: the truth is known. Every guess is graded against it, and a test makes sure that the part that decides never sees it.',
+        ],
+      },
+      proof:
+        'Thaman names a range and says that the truth lies inside nine times out of ten. So often it really does:',
+      facts: [
+        { value: '+28.9%', text: 'profit against the old price rule, in eight simulated markets' },
+        { value: '0.94%', text: 'of the sales end as fresh food in the bin, instead of 1.55%' },
+        {
+          value: '2.5%',
+          text: 'of the experiments without a difference get a winner. With the usual method 32%',
+        },
+      ],
+      layers: [
+        { name: 'Browser', text: 'TanStack Start and React: the shelf, label by label' },
+        { name: 'API', text: 'Django, and a stream that says what is new' },
+        { name: 'Nights', text: 'A worker: a night happens as a whole or not at all, and once' },
+        {
+          name: 'Science',
+          text: 'NumPy, SciPy and OR-Tools: learn, decide, load the lorries',
+        },
+        { name: 'PostgreSQL', text: '20 stores, 300 products, and the reason for every price' },
+      ],
+      pictures: [
+        'The shelf of one store, with red stickers on what is about to go off',
+        'A proposal, its reason, and the rule that stopped it',
+        'Lorries from full stores to empty ones',
+        'What Thaman believes, beside what is true',
+      ],
+    },
+    ar: {
+      line: 'أسعار تتعلم كل ليلة وتقول لماذا',
+      pitch:
+        'مكتب التسعير في سلسلة من 20 متجراً قبل رمضان بأسبوع. يتعلم ثمن كيف يتفاعل الناس مع السعر، ويقترح السعر التالي مع سببه، ويخفّض قليلاً ما أوشك على التلف، ويرسل الشاحنات من المتاجر الممتلئة إلى الفارغة. والقرار للناس.',
+      form: 'مبنى داكن يرفع بطاقة سعر، وهو معنى الاسم.',
+      hard: {
+        title: 'كم هو متأكد؟',
+        text: [
+          'يرفع المدير الأسعار حين يزيد الطلب. ومن يقارن الأسعار بالمبيعات فقط يتعلم عندئذ أن الأغلى يُباع أكثر. ومن ينظر إلى تجربة كل يوم يجد فائزاً عاجلاً أو آجلاً، حتى لو لم يكن هناك فائز.',
+          'لذلك يتعلم ثمن فقط من تغييرات الأسعار التي لا علاقة لها بالطلب، ويقول دائماً كم هو متأكد. والزبائن محاكاة، ولذلك ميزة: الحقيقة معروفة. يُقيَّم كل تخمين بها، ويضمن اختبار أن الجزء الذي يقرر لا يراها أبداً.',
+        ],
+      },
+      proof:
+        'يذكر ثمن مدى ويقول إن الحقيقة تقع داخله تسع مرات من كل عشر. وهذا عدد المرات التي صدق فيها فعلاً:',
+      facts: [
+        { value: '+28.9%', text: 'ربحاً مقارنة بقاعدة التسعير القديمة، في ثماني أسواق محاكاة' },
+        { value: '0.94%', text: 'من المبيعات تُرمى أغذية طازجة، بدلاً من 1.55%' },
+        {
+          value: '2.5%',
+          text: 'من التجارب التي لا فرق فيها تحصل على فائز، و32% بالطريقة المعتادة',
+        },
+      ],
+      layers: [
+        { name: 'المتصفح', text: 'TanStack Start وReact: الرف بطاقةً بطاقة' },
+        { name: 'الخادم', text: 'Django، مع بث يقول ما الجديد' },
+        { name: 'الليالي', text: 'عامل في الخلفية: الليلة تحدث كاملة أو لا تحدث، ومرة واحدة' },
+        { name: 'العلم', text: 'NumPy وSciPy وOR-Tools: تعلّم وقرار وتحميل الشاحنات' },
+        { name: 'PostgreSQL', text: '20 متجراً و300 منتج، والسبب وراء كل سعر' },
+      ],
+      pictures: [
+        'رف في أحد المتاجر، مع ملصقات حمراء على ما أوشك على التلف',
+        'اقتراح وسببه والقاعدة التي أوقفته',
+        'شاحنات من المتاجر الممتلئة إلى الفارغة',
+        'ما يعتقده ثمن بجانب الحقيقة',
+      ],
+    },
+  },
 };
 
 /** What the projects stand on. Every row was read from the dependencies and the code of the repositories. */
@@ -1354,7 +1874,10 @@ export interface Technology {
   used: 'all' | Slug[];
 }
 
-const REACT: Slug[] = SLUGS.filter((slug) => slug !== 'mizan' && slug !== 'sira');
+const without = (...slugs: Slug[]) => SLUGS.filter((slug) => !slugs.includes(slug));
+
+/** The browser side of the others is Angular, Vue, Svelte, Leptos, Solid and Flutter. */
+const REACT = without('mizan', 'sira', 'makhzan', 'ratib', 'daftar', 'nida');
 
 const PYTHON: Slug[] = [
   'muzayada',
@@ -1369,7 +1892,6 @@ const PYTHON: Slug[] = [
 ];
 
 export const TECHNOLOGIES: Technology[] = [
-  { name: 'TypeScript', used: 'all' },
   { name: 'PostgreSQL', used: 'all' },
   { name: 'Docker, GitHub Actions', used: 'all' },
   {
@@ -1378,24 +1900,24 @@ export const TECHNOLOGIES: Technology[] = [
     ar: 'العربية والإنجليزية بالاتجاهين',
     used: 'all',
   },
-  { name: 'React, TanStack Query', used: REACT },
-  { name: 'Next.js', used: REACT.filter((slug) => slug !== 'majlis') },
-  { name: 'Tailwind CSS', used: SLUGS.filter((slug) => slug !== 'mizan') },
-  { name: 'Python, FastAPI, SQLAlchemy', used: PYTHON },
-  { name: 'Java, Spring Boot, Angular', used: ['mizan'] },
-  { name: 'Rust, axum', used: ['majlis'] },
-  { name: 'C#, .NET, Vue, Nuxt', used: ['sira'] },
+  { name: 'TypeScript', used: without('ratib', 'nida') },
+  { name: 'Tailwind CSS', used: without('mizan', 'nida') },
   {
     name: 'Property-based tests',
     en: 'Property-based tests',
     ar: 'اختبارات بخصائص عامة',
-    used: [...PYTHON, 'mizan', 'majlis', 'sira'],
+    used: without('sakan', 'rihla'),
   },
   {
     name: 'Job queue',
     en: 'Job queue in the database',
     ar: 'طابور مهام داخل قاعدة البيانات',
-    used: [...PYTHON, 'majlis', 'sira'],
+    used: [...PYTHON, 'majlis', 'sira', 'makhzan', 'ratib', 'nida', 'masroof', 'thaman'],
+  },
+  { name: 'React, TanStack Query', used: REACT },
+  {
+    name: 'Next.js',
+    used: REACT.filter((slug) => !['majlis', 'masroof', 'thaman'].includes(slug)),
   },
   {
     name: 'WebSockets',
@@ -1410,24 +1932,62 @@ export const TECHNOLOGIES: Technology[] = [
       'kashif',
       'qanat',
       'majlis',
+      'nida',
     ],
   },
   {
     name: 'Claude API',
-    used: ['sakan', 'binaya', 'sayyara', 'safha', 'hyperseo', 'radar', 'nisba', 'kashif', 'sira'],
+    used: [
+      'sakan',
+      'binaya',
+      'sayyara',
+      'safha',
+      'hyperseo',
+      'radar',
+      'nisba',
+      'kashif',
+      'sira',
+      'nida',
+      'masroof',
+    ],
   },
+  { name: 'Python, FastAPI, Django', used: [...PYTHON, 'thaman'] },
   {
-    name: 'NumPy and statistics',
-    en: 'NumPy, statistics, machine learning',
-    ar: 'NumPy والإحصاء وتعلّم الآلة',
-    used: ['muzayada', 'binaya', 'hyperseo', 'radar', 'nisba', 'kashif', 'qanat'],
+    name: 'Statistics',
+    en: 'Statistics, machine learning',
+    ar: 'الإحصاء وتعلّم الآلة',
+    used: [
+      'muzayada',
+      'binaya',
+      'hyperseo',
+      'radar',
+      'nisba',
+      'kashif',
+      'qanat',
+      'makhzan',
+      'masroof',
+      'thaman',
+    ],
   },
   {
     name: 'Maps',
-    en: 'Maps (Leaflet)',
-    ar: 'خرائط (Leaflet)',
-    used: ['sakan', 'rihla', 'sayyara'],
+    en: 'Maps',
+    ar: 'خرائط',
+    used: ['sakan', 'rihla', 'sayyara', 'nida', 'thaman'],
   },
+  { name: 'Rust, axum', used: ['majlis', 'ratib', 'daftar'] },
   { name: 'NestJS, Drizzle', used: ['sakan', 'rihla'] },
   { name: 'Stripe', used: ['rihla', 'sayyara'] },
+  { name: 'Java, Spring Boot, Angular', used: ['mizan'] },
+  { name: 'C#, .NET, Vue, Nuxt', used: ['sira'] },
+  { name: 'Go, Svelte, SvelteKit', used: ['makhzan'] },
+  {
+    name: 'Leptos, WebAssembly',
+    en: 'Rust in the browser (Leptos)',
+    ar: 'Rust في المتصفح (Leptos)',
+    used: ['ratib'],
+  },
+  { name: 'Solid, SolidStart', used: ['daftar'] },
+  { name: 'Elixir, Phoenix, Flutter', used: ['nida'] },
+  { name: 'Kotlin, Ktor, React Native', used: ['masroof'] },
 ];

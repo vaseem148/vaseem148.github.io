@@ -32,7 +32,7 @@ import { FIELD, FLOOR, QUAY, SLUGS, TOWERS, TURN, type Slug, type View } from '@
 import { dish } from './crowns';
 import * as glsl from './glsl';
 import { buildCity, geometry, toGrid, type City as Model } from './model';
-import { boat, EDGE, LAMP_SPACING, LAMP_Z } from './shore';
+import { boat, EDGE, LAMP_SPACING, LAMP_Z, MIDDLE } from './shore';
 import { drawSigns } from './signs';
 
 /** The direction in which the camera looks: a little south of west, where the sun goes down. */
@@ -67,7 +67,7 @@ type Uniforms = Record<string, IUniform>;
 
 export class City {
   private renderer: WebGLRenderer;
-  private camera = new PerspectiveCamera(FIELD, 1, 1, 900);
+  private camera = new PerspectiveCamera(FIELD, 1, 1, 1200);
   private town = new Scene();
   private sky: Mesh;
   private sea: Mesh;
@@ -126,7 +126,7 @@ export class City {
 
     const lettering = drawSigns(family, names, board);
     this.model = buildCity(rtl ? -1 : 1, lettering.widths);
-    const solids = this.model.solids;
+    const { shades } = this.model;
     this.shared = {
       uSun: { value: new Vector3(0, 1, 0) },
       uKey: { value: new Vector3(0, 1, 0) },
@@ -148,8 +148,8 @@ export class City {
       uMirror: { value: 1 },
       uShadows: { value: true },
       uTurn: { value: new Vector2(Math.cos(TURN), Math.sin(TURN)) },
-      uBoxes: { value: solids.map((s) => new Vector4(s.x, s.z, s.halfX, s.halfZ)) },
-      uSpans: { value: solids.map((s) => new Vector2(s.bottom, s.top)) },
+      uBoxes: { value: shades.map((s) => new Vector4(s.x, s.z, s.halfX, s.halfZ)) },
+      uSpans: { value: shades.map((s) => new Vector2(s.bottom, s.top)) },
       uPixels: { value: 1 },
       uSize: { value: new Vector2(1, 1) },
     };
@@ -195,19 +195,19 @@ export class City {
     add(new Mesh(this.model.signs, signs), 3);
     add(new Points(this.model.lamps, lamps), 4);
 
-    const cone = new CylinderGeometry(5.2, 0.16, 62, 36, 1, true);
-    cone.translate(0, 31, 0);
+    const cone = new CylinderGeometry(6.6, 0.16, 80, 36, 1, true);
+    cone.translate(0, 40, 0);
     this.beam = add(new Mesh(cone, beam), 5);
     this.beam.position.set(...this.model.anchors.light);
 
-    // Sparks that cross the bridges: files on their way.
-    const sparks = this.model.anchors.bridges.length * 2;
+    // Sparks that cross the bridges, two on each: files and money on their way.
+    const { bridges } = this.model.anchors;
     this.pulses = add(
       new Points(
         geometry({
-          position: [new Array(sparks * 3).fill(0), 3],
-          tone: [new Array(sparks).fill([...linear('#aef7ef'), 1]).flat(), 4],
-          size: [new Array(sparks).fill(0.9), 1],
+          position: [new Array(bridges.length * 6).fill(0), 3],
+          tone: [bridges.flatMap(({ colour }) => [...linear(colour), 1, ...linear(colour), 1]), 4],
+          size: [new Array(bridges.length * 2).fill(0.9), 1],
         }),
         lamps,
       ),
@@ -245,9 +245,9 @@ export class City {
     const water = this.material(glsl.waterVertex, glsl.waterFragment, {
       uMirrorImage: { value: this.targets.mirror.texture },
     });
-    const surface = new PlaneGeometry(900, 260);
+    const surface = new PlaneGeometry(1100, 700);
     surface.rotateX(-Math.PI / 2);
-    surface.translate(0, 0, EDGE + 130);
+    surface.translate(0, 0, EDGE + 350);
     this.sea = add(new Mesh(surface, water), 1);
 
     const pass = (fragment: string, uniforms: Uniforms) =>
@@ -292,7 +292,7 @@ export class City {
       uniforms: { ...this.shared, ...uniforms },
       defines: {
         TOWERS: SLUGS.length,
-        BOXES: this.model.solids.length,
+        BOXES: this.model.shades.length,
         GROUND: QUAY.toFixed(3),
         FLOOR_HEIGHT: FLOOR.toFixed(3),
         LAMPS: LAMP_SPACING.toFixed(3),
@@ -412,7 +412,7 @@ export class City {
     camera.updateMatrixWorld();
     // The camera stays level. Like a view camera it shifts its picture instead of tilting, so walls stay upright.
     const near = 1;
-    const far = 900;
+    const far = 1200;
     const h = Math.tan((FIELD * rad) / 2) * near;
     const w = (h * this.width) / this.height;
     camera.projectionMatrix.makePerspective(
@@ -501,13 +501,18 @@ export class City {
     );
     this.beam.updateMatrixWorld();
 
-    const lane = ((t * 0.55 + 61) % 180) - 90;
-    this.boat.scale.setScalar(0.82);
-    this.boat.position.set(lane, 0.06 + Math.sin(t * 0.9) * 0.05, 24);
+    // From one end of the quay to the other; in Arabic both ends have changed places.
+    const lane = ((t * 0.55 + 130) % 290) - 145;
+    this.boat.scale.setScalar(0.95);
+    this.boat.position.set(
+      lane + (this.options.rtl ? -MIDDLE : MIDDLE),
+      0.06 + Math.sin(t * 0.9) * 0.05,
+      24,
+    );
     this.boat.rotation.set(Math.sin(t * 0.7) * 0.02, -0.06, Math.sin(t * 0.8) * 0.015);
 
     const points = this.pulses.geometry.attributes.position;
-    this.model.anchors.bridges.forEach(([a, b], i) => {
+    this.model.anchors.bridges.forEach(({ from: a, to: b }, i) => {
       for (const way of [0, 1]) {
         const k = (t * (0.45 + i * 0.12) + way * 0.5 + i * 0.3) % 1;
         const u = (i + way) % 2 ? 1 - k : k;

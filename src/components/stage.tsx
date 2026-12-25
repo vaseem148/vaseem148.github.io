@@ -49,7 +49,7 @@ const all = <T extends HTMLElement>(selector: string) => [
  * Elements with `data-stop` say what the camera sees while they are on the screen: a tower, the whole skyline
  * ("all") or the empty plot ("plot").
  */
-export function Stage({ locale }: { locale: Locale }) {
+export function Stage({ locale, windows }: { locale: Locale; windows: number[] }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const arrive = useRef<() => void>(undefined);
   const [state, setState] = useState<'waiting' | 'running' | 'failed'>('waiting');
@@ -150,7 +150,10 @@ export function Stage({ locale }: { locale: Locale }) {
       dirty = true;
     };
 
-    /** The names stand below their towers, at the edge of the water. */
+    /**
+     * The names stand below their towers, at the edge of the water. Every second one stands a line lower (see the
+     * style sheet), and its mark comes down between the names of the upper line.
+     */
     const placeLabels = () => {
       if (!city || !page.quay || window.scrollY > frame.height * 0.4) return;
       const [, foot] = city.project(0, 0, 7.4);
@@ -158,16 +161,33 @@ export function Stage({ locale }: { locale: Locale }) {
         const tower = TOWERS[label.dataset.tower as Slug];
         return { label, x: city!.project(tower.x * side, QUAY, tower.z)[0], half: halves[i] };
       });
-      placed.sort((a, b) => a.x - b.x);
-      for (let i = 1; i < placed.length; i++) {
-        const [a, b] = [placed[i - 1], placed[i]];
-        const clash = a.x + a.half - (b.x - b.half);
-        if (clash > 0) [a.x, b.x] = [a.x - clash / 2, b.x + clash / 2];
+      const lines = [0, 1].map((line) =>
+        placed.filter((_, i) => i % 2 === line).sort((a, b) => a.x - b.x),
+      );
+      // One name may push the next one against a third, so they get a few rounds to settle. Where there is no room
+      // for both, a mark may cross a name, but never one name another.
+      for (let round = 0; round < 10; round++) {
+        for (const name of round < 5 ? lines[0] : [])
+          for (const mark of lines[1]) {
+            const clash = name.half - 3 - Math.abs(name.x - mark.x);
+            if (clash > 0) name.x += name.x < mark.x ? -clash : clash;
+          }
+        for (const names of lines)
+          for (let i = 1; i < names.length; i++) {
+            const [a, b] = [names[i - 1], names[i]];
+            const clash = a.x + a.half - (b.x - b.half);
+            if (clash > 0) [a.x, b.x] = [a.x - clash / 2, b.x + clash / 2];
+          }
       }
+      for (const { label, x } of lines[1])
+        label.dataset.crossing = String(
+          lines[0].some((name) => Math.abs(name.x - x) < name.half - 3),
+        );
       for (const { label, x, half } of placed) {
+        // What has no room is hidden and stays at the edge, or the page would become wider than the screen.
         const inside = x - half > 4 && x + half < frame.width - 4;
         label.style.visibility = inside ? 'visible' : 'hidden';
-        label.style.transform = `translate(${(x - half).toFixed(1)}px, ${(foot + 6).toFixed(1)}px)`;
+        label.style.transform = `translate(${(inside ? x - half : 0).toFixed(1)}px, ${(foot + 6).toFixed(1)}px)`;
       }
     };
 
@@ -293,17 +313,15 @@ export function Stage({ locale }: { locale: Locale }) {
       settle();
       measure();
       look();
-      const [{ City }, names] = await Promise.all([
+      const [{ City }] = await Promise.all([
         import('@/scene/city'),
-        import('@/content/tests.json'),
         document.fonts.load(`700 100px ${FONT}`, 'Sakan سكن'),
         document.fonts.load(`600 80px ${FONT}`, 'Your project'),
       ]);
       if (signal.aborted) return;
-      tests = names.default as Tests;
       city = new City({
         canvas: surface,
-        windows: SLUGS.map((slug) => tests![slug].api.length + tests![slug].web.length),
+        windows,
         rtl,
         family: FONT,
         names: SLUGS.map((slug) => (rtl ? TOWERS[slug].sign.text : PROJECTS[slug].short)),
@@ -328,6 +346,11 @@ export function Stage({ locale }: { locale: Locale }) {
       const atTop = page.quay && window.scrollY < frame.height * 0.5;
       if (atTop && !calm && !query.has('still')) lapse = performance.now();
       request = requestAnimationFrame(draw);
+      // Thousands of names: they come when the city already stands, and it can stand without them.
+      import('@/content/tests.json').then(
+        (names) => (tests = names.default as Tests),
+        (reason) => console.warn('The names of the tests did not arrive:', reason),
+      );
     };
 
     // ------------------------------------------------------------ What happens on the page
@@ -391,7 +414,7 @@ export function Stage({ locale }: { locale: Locale }) {
       city?.dispose();
       root.style.cursor = '';
     };
-  }, [locale, router]);
+  }, [locale, router, windows]);
 
   const still = (
     // eslint-disable-next-line @next/next/no-img-element -- one fixed size is enough here

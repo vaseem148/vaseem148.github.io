@@ -18,6 +18,12 @@ export const SLUGS = [
   'mizan',
   'majlis',
   'sira',
+  'makhzan',
+  'ratib',
+  'daftar',
+  'nida',
+  'masroof',
+  'thaman',
 ] as const;
 
 export type Slug = (typeof SLUGS)[number];
@@ -48,8 +54,17 @@ export interface TowerSpec {
   z: number;
   blocks: Block[];
   facade: Facade;
-  /** The Arabic name; on the English pages the sign carries the name in Latin letters. */
-  sign: { text: string; colour: string; width: number };
+  /**
+   * The Arabic name; on the English pages the sign carries the name in Latin letters. It stands at the front of the
+   * last roof, unless `on` says otherwise: its middle, how far above that roof and behind its edge, and how wide it
+   * may get.
+   */
+  sign: {
+    text: string;
+    colour: string;
+    width: number;
+    on?: { x: number; up: number; back: number; w: number };
+  };
 }
 
 export const FLOOR = 1.08;
@@ -181,10 +196,58 @@ export const TOWERS: Record<Slug, TowerSpec> = {
     facade: { frame: '#f1eee6', glass: '#8fa9cc', margins: [0.09, 0.3, 0.12], bars: 0 },
     sign: { text: 'سيرة', colour: '#ffe45c', width: 3.6 },
   },
+  // Stock: a storehouse, broad and deep, with containers on the roof.
+  makhzan: {
+    x: 61.4,
+    z: -7,
+    blocks: [block(12, 8, 14)],
+    facade: { frame: '#6d8f7f', glass: '#9db7a8', margins: [0.08, 0.24, 0.26], bars: 2 },
+    sign: { text: 'مخزن', colour: '#ffc46e', width: 6, on: { x: 0, up: 6.4, back: 5, w: 11 } },
+  },
+  // Salaries: every month another coin.
+  ratib: {
+    x: 72.4,
+    z: -15,
+    blocks: [block(6, 5, 25)],
+    facade: { frame: '#8c7fb0', glass: '#a99fcb', margins: [0.15, 0.12, 0.12], bars: 1 },
+    sign: { text: 'راتب', colour: '#d9bcff', width: 4.6 },
+  },
+  // A ledger: two sides that are equal at every moment, under the double line of a final sum.
+  daftar: {
+    x: 85,
+    z: -8,
+    blocks: [block(6, 5, 36, 0, -4.6), block(6, 5, 36, 0, 4.6)],
+    facade: { frame: '#8a4d4c', glass: '#a7b3bd', margins: [0.16, 0.16, 0.16], bars: 1 },
+    sign: { text: 'دفتر', colour: '#ffd3a1', width: 6.4, on: { x: 0, up: 2.3, back: 0.6, w: 11 } },
+  },
+  // A call: the highest of all, with a microphone at the top.
+  nida: {
+    x: 102.6,
+    z: -16,
+    blocks: [block(14, 11, 18), block(12, 9, 18, 18), block(10, 7, 16, 36), block(7, 5, 17, 52)],
+    facade: { frame: '#b7c3cf', glass: '#5f94c4', margins: [0.09, 0.08, 0.1], bars: 1 },
+    sign: { text: 'نداء', colour: '#ffb98a', width: 6.6 },
+  },
+  // Expenses: a receipt, long, white and torn off at the top.
+  masroof: {
+    x: 117.4,
+    z: -7,
+    blocks: [block(11, 4, 42)],
+    facade: { frame: '#f4ece6', glass: '#a8929c', margins: [0.08, 0.36, 0.2], bars: 0 },
+    sign: { text: 'مصروف', colour: '#ff9fb4', width: 7, on: { x: 0, up: 2, back: 0.3, w: 11 } },
+  },
+  // Prices: a dark house that holds up a price tag.
+  thaman: {
+    x: 128.6,
+    z: -14,
+    blocks: [block(8, 7, 31)],
+    facade: { frame: '#5d6874', glass: '#93a7b8', margins: [0.12, 0.1, 0.18], bars: 2 },
+    sign: { text: 'ثمن', colour: '#fff3b0', width: 5 },
+  },
 };
 
 /** The empty plot at the end of the quay. */
-export const PLOT = { x: 57.4, z: -4, w: 7, d: 6 };
+export const PLOT = { x: 143.4, z: -4, w: 7, d: 6 };
 
 export interface PlacedBlock extends Block {
   /** The number of the first window of this block. */
@@ -245,8 +308,15 @@ const CROWN: Partial<Record<Slug, number>> = {
   mizan: 7.4,
   majlis: 6.2,
   sira: 6.6,
+  makhzan: 9.6,
+  ratib: 8,
+  daftar: 6,
+  nida: 15,
+  masroof: 5.6,
+  thaman: 9.6,
 };
 
+/** From which side a tower is seen best, and no neighbour stands in the way. A unit test looks after that. */
 const YAW: Record<Slug, number> = {
   sakan: 12,
   rihla: -6,
@@ -258,23 +328,32 @@ const YAW: Record<Slug, number> = {
   radar: 14,
   nisba: -8,
   kashif: 4,
-  qanat: 26,
+  qanat: 10,
   mizan: 12,
   majlis: 16,
   sira: -6,
+  makhzan: 10,
+  ratib: -4,
+  daftar: 14,
+  nida: 6,
+  masroof: 12,
+  thaman: 2,
 };
+
+/** In the mirrored city other neighbours stand in the way. */
+const YAW_RTL: Partial<Record<Slug, number>> = { safha: 16 };
 
 const mirror = (view: View, rtl: boolean): View =>
   rtl ? { ...view, x: -view.x, shiftX: -view.shiftX } : view;
 
-/** The whole skyline. On a narrow screen only its highest part. */
+/** The whole skyline. On a narrow screen only the part that climbs to the highest tower. */
 export function overview(frame: Frame): View {
   const aspect = frame.width / frame.height;
   const wide = aspect > 1.05;
-  const across = wide ? Math.max(130, 81 * aspect) : Math.max(58, 108 * aspect);
+  const across = wide ? Math.max(216, 134 * aspect) : Math.max(114, 246 * aspect);
   return mirror(
     {
-      x: wide ? 1.8 : 44 - across / 2,
+      x: wide ? 45 : 113 - across / 2,
       z: -8,
       height: wide ? 4.6 : 4.2,
       distance: across / (2 * TAN * aspect),
@@ -305,7 +384,7 @@ export function stop(slug: Slug, frame: Frame): View {
       z: tower.z,
       height,
       distance: visible / (2 * TAN),
-      yaw: YAW[slug],
+      yaw: (frame.rtl ? YAW_RTL[slug] : undefined) ?? YAW[slug],
       shiftX: frame.column,
       shiftY: ground + ((height - QUAY) / visible) * 2,
     },

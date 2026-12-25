@@ -30,6 +30,8 @@ export interface Solid {
   first: number;
   columns: number;
   depth: number;
+  /** A room below a block: it stops the pointer, but the shadow of the block is enough for both. */
+  inside?: boolean;
 }
 
 export interface Lamp {
@@ -44,7 +46,7 @@ export interface Lamp {
 export interface Anchors {
   dish: Vec;
   light: Vec;
-  bridges: [Vec, Vec][];
+  bridges: { from: Vec; to: Vec; colour: string }[];
   signs: Record<Slug, Vec>;
 }
 
@@ -54,6 +56,8 @@ export interface City {
   signs: BufferGeometry;
   lamps: BufferGeometry;
   solids: Solid[];
+  /** The boxes that throw a shadow. Every one of them is tested for every point, so there are as few as possible. */
+  shades: { x: number; z: number; halfX: number; halfZ: number; bottom: number; top: number }[];
   anchors: Anchors;
 }
 
@@ -168,17 +172,11 @@ export function buildCity(side: 1 | -1, widths: number[]): City {
 
     const last = blocks[blocks.length - 1];
     const top = roof(spec.blocks) + 0.12;
-    anchors.signs[slug] = [last.x, top + 0.36, last.z + last.d / 2 - 0.05];
+    const { x: middle, up, back } = spec.sign.on ?? { x: last.x, up: 0, back: 0 };
+    const edge = last.z + last.d / 2 - back;
+    anchors.signs[slug] = [middle, top + up + 0.36, edge - 0.05];
     for (const s of [-0.36, 0, 0.36])
-      matte.box(
-        last.x + spec.sign.width * s,
-        top,
-        last.z + last.d / 2 - 0.2,
-        0.05,
-        1.25,
-        0.05,
-        '#5d6468',
-      );
+      matte.box(middle + spec.sign.width * s, top, edge - 0.2, 0.05, up + 1.25, 0.05, '#5d6468');
     crown(slug, matte, last, top, anchors, lamps);
     if (top > 22)
       for (const s of [-1, 1])
@@ -192,7 +190,7 @@ export function buildCity(side: 1 | -1, widths: number[]): City {
 
   quay(matte, lamps, side, random);
   site(matte, solids, lamps, side);
-  farAway(matte, random);
+  farAway(matte, side, random);
 
   return {
     facades: geometry({
@@ -211,6 +209,16 @@ export function buildCity(side: 1 | -1, widths: number[]): City {
       size: [lamps.map((l) => l.size), 1],
     }),
     solids,
+    shades: solids
+      .filter((solid) => !solid.inside)
+      .map(({ x, z, halfX, halfZ, bottom, top }) => ({
+        x,
+        z,
+        halfX,
+        halfZ,
+        bottom: bottom === QUAY + LOBBY ? QUAY : bottom,
+        top,
+      })),
     anchors,
   };
 }
@@ -240,6 +248,7 @@ function lobby(
     first: -1,
     columns: 0,
     depth: 0,
+    inside: true,
   });
 }
 

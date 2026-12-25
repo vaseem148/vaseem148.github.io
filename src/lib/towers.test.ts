@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import tests from '@/content/tests.json';
-import { SLUGS, TOWERS, between, overview, place, room, stop, type Frame } from './towers';
+import { buildCity, toGrid } from '@/scene/model';
+import { SLUGS, TOWERS, between, overview, place, room, stop } from './towers';
+import type { Frame, Slug } from './towers';
 
 const frame: Frame = { width: 1440, height: 900, column: 0.46, rtl: false };
 
@@ -29,7 +31,61 @@ describe('the towers', () => {
   });
 });
 
+/** What stands in the city, once as the English pages show it and once mirrored. */
+const solidsFor = (side: 1 | -1) =>
+  buildCity(
+    side,
+    SLUGS.map(() => 3),
+  ).solids;
+const CITY = { english: solidsFor(1), arabic: solidsFor(-1) };
+
+/** The share of a tower's front that others hide from somebody who stands at its stop. */
+function hidden(slug: Slug, frame: Frame) {
+  const solids = frame.rtl ? CITY.arabic : CITY.english;
+  const view = stop(slug, frame);
+  const yaw = (view.yaw * Math.PI) / 180;
+  const [ex, ez] = toGrid(
+    view.x + Math.sin(yaw) * view.distance,
+    view.z + Math.cos(yaw) * view.distance,
+  );
+  const eye = [ex, view.height, ez];
+  const me = SLUGS.indexOf(slug);
+  const others = solids.filter((s) => s.tower >= 0 && s.tower !== me);
+  let [all, covered] = [0, 0];
+  for (const s of solids.filter((solid) => solid.tower === me))
+    for (let i = 0.5; i < 8; i++)
+      for (let k = 0.5; k < 8; k++) {
+        const x = s.x + (i / 4 - 1) * s.halfX;
+        const y = s.bottom + (k / 8) * (s.top - s.bottom);
+        const way = [x - ex, y - eye[1], s.z + s.halfZ - ez];
+        all++;
+        const inTheWay = others.some((o) => {
+          const box = [
+            [o.x - o.halfX, o.x + o.halfX],
+            [o.bottom, o.top],
+            [o.z - o.halfZ, o.z + o.halfZ],
+          ];
+          const spans = box.map((side, n) =>
+            side.map((at) => (at - eye[n]) / way[n]).sort((a, b) => a - b),
+          );
+          const enter = Math.max(...spans.map((span) => span[0]));
+          return enter > 0 && enter < 1 && enter < Math.min(...spans.map((span) => span[1]));
+        });
+        if (inTheWay) covered++;
+      }
+  return covered / all;
+}
+
 describe('the camera', () => {
+  it.each([
+    ['in English', frame],
+    ['in Arabic', { ...frame, rtl: true }],
+    ['on a phone', { width: 390, height: 844, column: 0, rtl: false }],
+    ['on a phone in Arabic', { width: 390, height: 844, column: 0, rtl: true }],
+  ])('stands where no neighbour hides the tower, %s', (_, at) => {
+    expect(SLUGS.filter((slug) => hidden(slug, at) > 0)).toEqual([]);
+  });
+
   it('shows a higher tower from further away', () => {
     expect(stop('nisba', frame).distance).toBeGreaterThan(stop('sakan', frame).distance * 1.5);
   });

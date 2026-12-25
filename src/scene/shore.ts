@@ -6,9 +6,10 @@ export const LAMP_SPACING = 5.2;
 export const LAMP_Z = 5.6;
 /** Where the quay ends and the water begins. */
 export const EDGE = 7.4;
-/** Lamps on each side of the middle; railing, palms and gardens reach as far. */
-const LAMPS = 20;
-const REACH = LAMPS * LAMP_SPACING;
+/** The first and the last lamp; railing, palms and gardens reach as far. The city grows to one side only. */
+const LAMPS = { from: -23, to: 41 };
+/** The middle of all that is built, for the plain and the town behind it. */
+export const MIDDLE = 45;
 
 const STREET = '#ffb56a';
 const DANGER = '#ff3b2e';
@@ -16,32 +17,34 @@ const DANGER = '#ff3b2e';
 /** The promenade: paving, sea wall, railing, lamps, palms, benches and a jetty for the abra. */
 export function quay(m: Shape, lamps: Lamp[], side: 1 | -1, random: () => number) {
   m.at(0, 0);
-  const far = 270;
+  const far = 480;
   m.quad([-far, QUAY, EDGE], [far, QUAY, EDGE], [far, QUAY, -260], [-far, QUAY, -260], '#b9b0a2');
   m.quad([-far, 0, EDGE], [far, 0, EDGE], [far, QUAY, EDGE], [-far, QUAY, EDGE], '#a59a8a');
   m.box(0, QUAY, EDGE - 0.1, far * 2, 0.09, 0.34, '#d5cdbf');
-  for (let x = -REACH; x <= REACH; x += 1.3)
-    m.box(x, QUAY, EDGE - 0.1, 0.045, 0.62, 0.045, '#4a5154');
-  m.box(0, QUAY + 0.6, EDGE - 0.1, REACH * 2, 0.05, 0.06, '#4a5154');
-  m.box(0, QUAY + 0.34, EDGE - 0.1, REACH * 2, 0.03, 0.03, '#4a5154');
+  const [first, last] = [LAMPS.from * LAMP_SPACING, LAMPS.to * LAMP_SPACING];
+  for (let x = first; x <= last; x += 1.3)
+    m.box(x * side, QUAY, EDGE - 0.1, 0.045, 0.62, 0.045, '#4a5154');
+  const rail = (side * (first + last)) / 2;
+  m.box(rail, QUAY + 0.6, EDGE - 0.1, last - first, 0.05, 0.06, '#4a5154');
+  m.box(rail, QUAY + 0.34, EDGE - 0.1, last - first, 0.03, 0.03, '#4a5154');
 
-  for (let i = -LAMPS; i <= LAMPS; i++) {
-    const x = i * LAMP_SPACING;
+  for (let i = LAMPS.from; i <= LAMPS.to; i++) {
+    const x = i * LAMP_SPACING * side;
     m.bar([x, QUAY, LAMP_Z], [x, QUAY + 1.9, LAMP_Z], 0.05, 0.035, '#3f4649', 5);
     m.box(x, QUAY + 1.88, LAMP_Z, 0.26, 0.07, 0.26, '#3f4649');
     m.box(x, QUAY + 1.72, LAMP_Z, 0.16, 0.16, 0.16, '#ffe0b0', 2.6);
     lamps.push({ at: [x, QUAY + 1.8, LAMP_Z], colour: STREET, size: 2.2, beat: 1 });
   }
-  for (let i = -LAMPS; i < LAMPS; i++) {
-    const x = (i + 0.5) * LAMP_SPACING + (random() - 0.5) * 0.8;
+  for (let i = LAMPS.from; i < LAMPS.to; i++) {
+    const x = ((i + 0.5) * LAMP_SPACING + (random() - 0.5) * 0.8) * side;
     // Nothing grows in front of the board of the empty plot.
     if (Math.abs(x * side - PLOT.x) > 6)
       palm(m, [x, LAMP_Z - 1.1 - random() * 0.8], 2.6 + random() * 0.9, random);
     if (i % 2 === 0) m.box(x + 1.3, QUAY, LAMP_Z + 0.3, 1, 0.24, 0.3, '#8d6f52');
   }
   // Low gardens between the towers.
-  for (let i = 0; i < 58; i++) {
-    const x = -101 + i * 3.5 + random();
+  for (let i = 0; i < 92; i++) {
+    const x = (first + 4 + i * 3.5 + random()) * side;
     const z = 2.4 - random() * 1.5;
     const colour = i % 3 ? '#5c7448' : '#738a55';
     m.box(x, QUAY, z, 1 + random() * 1.6, 0.25 + random() * 0.25, 0.7, colour);
@@ -187,10 +190,10 @@ function crane(m: Shape, lamps: Lamp[], side: 1 | -1) {
 }
 
 /** The rest of the town, pale in the haze and without lights: every lit window belongs to a project. */
-export function farAway(m: Shape, random: () => number) {
+export function farAway(m: Shape, side: 1 | -1, random: () => number) {
   const row = (count: number, z: number, spread: number, low: number, high: number) => {
     for (let i = 0; i < count; i++) {
-      const x = ((i + random() * 0.8) / count - 0.5) * spread;
+      const x = (((i + random() * 0.8) / count - 0.5) * spread + MIDDLE) * side;
       const height = low + (high - low) * random() ** 2.2;
       const w = 3 + random() * 5;
       m.at(x, z - random() * 26, TURN * (random() > 0.5 ? 1 : -0.4));
@@ -198,9 +201,9 @@ export function farAway(m: Shape, random: () => number) {
       if (random() > 0.6) m.box(0.4, QUAY + height, 0, w * 0.5, height * 0.18, 2, '#8f949a');
     }
   };
-  row(48, -48, 290, 4, 15);
-  row(60, -92, 380, 6, 27);
-  row(62, -150, 490, 10, 44);
+  row(72, -48, 430, 4, 15);
+  row(84, -92, 540, 6, 27);
+  row(88, -150, 680, 10, 46);
 }
 
 /** An abra: the wooden boat that crosses the creek for one dirham. */

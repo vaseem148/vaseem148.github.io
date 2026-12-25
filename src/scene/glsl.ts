@@ -396,7 +396,7 @@ out vec4 outColour;
 void main() {
   vec3 V = normalize(uEye - vWorld);
   float soft = pow(abs(dot(normalize(vNormal3), V)), 2.2);
-  float along = pow(1.0 - vUv.y, 1.7);
+  float along = pow(max(1.0 - vUv.y, 0.0), 1.7);
   outColour = vec4(vec3(0.72, 0.86, 1.0) * soft * along * 0.34 * uEvening, 0.0);
 }
 `;
