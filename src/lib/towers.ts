@@ -309,7 +309,7 @@ const CROWN: Partial<Record<Slug, number>> = {
   majlis: 6.2,
   sira: 6.6,
   makhzan: 9.6,
-  ratib: 8,
+  ratib: 9,
   daftar: 6,
   nida: 15,
   masroof: 5.6,

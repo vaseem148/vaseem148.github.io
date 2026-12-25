@@ -137,7 +137,14 @@ export function Work({ locale, slug: given }: { locale: Locale; slug: string }) 
             <dl className="numbers">
               {copy.facts.map((fact) => (
                 <div key={fact.text}>
-                  <dt>{fact.value}</dt>
+                  {/* On the Arabic pages the sign of "+18%" would otherwise stand behind the number. */}
+                  <dt>
+                    {/\p{Script=Arabic}/u.test(fact.value) ? (
+                      fact.value
+                    ) : (
+                      <bdi dir="ltr">{fact.value}</bdi>
+                    )}
+                  </dt>
                   <dd>{fact.text}</dd>
                 </div>
               ))}
