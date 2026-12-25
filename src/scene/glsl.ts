@@ -334,7 +334,8 @@ void main() {
     return;
   }
   float letter = smoothstep(0.6, 0.9, ink.a);
-  vec3 day = mix(vTint * vTint, vec3(0.10, 0.13, 0.16), 0.7) * (uAmbient * 0.7 + 0.1);
+  // Without light the letters are dark, whether the sky or a pale wall is behind them.
+  vec3 day = mix(vTint * vTint, vec3(0.05, 0.07, 0.09), 0.86) * (uAmbient * 0.6 + 0.05);
   vec3 colour = mix(day, vTint * vTint * 2.6 + 0.25, uEvening);
   float halo = ink.a * uEvening * 0.5;
   float alpha = max(letter, halo * 0.6);

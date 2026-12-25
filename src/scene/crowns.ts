@@ -267,13 +267,14 @@ export function crown(
       break;
     }
     case 'ratib':
-      // One salary on the other: every stack is higher than the one before.
-      box(0, -0.4, 5.8, 2.7, 3.6, '#f4f0fb');
+      // One salary on the other: every stack is higher than the one before. The pale house below them stands
+      // behind the letters of the sign, so that they can be read by day.
+      box(0, -0.4, 5.8, 3.7, 3.6, '#f4f0fb');
       [5, 8, 12].forEach((coins, i) => {
         const [cx, cz] = [x - 1.95 + i * 1.95, z - 0.2 - (i % 2) * 0.5];
         for (let n = 0; n < coins; n++) {
           const at = cx + ((n * 5 + i * 3) % 4) * 0.035;
-          const low = y + 2.7 + n * 0.4;
+          const low = y + 3.7 + n * 0.4;
           const gold = n % 2 ? '#e3b44e' : '#bd8a2a';
           m.bar([at, low, cz], [at, low + 0.35, cz], 0.94, 0.94, gold, 18, 0.14);
         }
@@ -307,8 +308,8 @@ export function crown(
       // A microphone over the city. Its red light says that it listens.
       const orange = '#ff8a4c';
       const [cz, head] = [z - 0.4, y + 10.6];
-      box(0, -0.4, 5.6, 2.9, 3.4, '#d5dde4');
-      m.bar([x, y + 2.9, cz], [x, head - 2.5, cz], 0.65, 1.15, '#3a4550', 18);
+      box(0, -0.4, 5.6, 4, 3.4, '#f1f4f7');
+      m.bar([x, y + 4, cz], [x, head - 2.5, cz], 0.65, 1.15, '#3a4550', 18);
       m.bar([x, head - 2.5, cz], [x, head - 1.7, cz], 1.5, 1.9, orange, 22, 0.8);
       ball(m, [x, head, cz], 2.35, ['#dfe5ea', '#9aa6b1']);
       m.bar([x - 6.2, head, cz], [x + 6.2, head, cz], 0.05, 0.05, '#7d8893', 4);
@@ -366,9 +367,9 @@ export function crown(
       // The price tag of the shelf below.
       const yellow = '#ffd21f';
       const [low, high, front, thick] = [y + 4.2, y + 8.4, z + 0.2, 0.4];
-      box(0, -0.4, 7, 2.5, 4.4, '#8794a1');
+      box(0, -0.4, 7, 3.7, 4.4, '#eef1f4');
       for (const s of [-1.8, 2.6])
-        m.bar([x + s, y + 2.5, z], [x + s, low + 0.3, z], 0.16, 0.16, '#39424c', 6);
+        m.bar([x + s, y + 3.7, z], [x + s, low + 0.3, z], 0.16, 0.16, '#39424c', 6);
       const middle = (low + high) / 2;
       const edge: [number, number][] = [
         [x - 5, middle],
