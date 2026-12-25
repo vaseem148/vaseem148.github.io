@@ -3,16 +3,17 @@ import { linear } from '@/lib/sky';
 import { PLOT, QUAY, SLUGS, TOWERS, TURN, type Slug } from '@/lib/towers';
 import { Shape, type Vec } from './shape';
 
-const PAGE = { width: 2048, height: 1024, row: 190, column: 512 };
-const PER_ROW = PAGE.width / PAGE.column;
-const BOARD = { y: PAGE.row * 3, width: 1024, height: 440 };
+const PER_ROW = 4;
+const [ROW, COLUMN] = [190, 512];
+const ROWS = Math.ceil(SLUGS.length / PER_ROW);
+/** The names in rows of four, and below them the text of the board. */
+const BOARD = { y: ROW * ROWS, width: 1024, height: 440 };
+const PAGE = { width: COLUMN * PER_ROW, height: BOARD.y + BOARD.height };
 
-/** The place of a name in the picture: three rows of four, and four more beside the board. */
-function cell(i: number): [x: number, y: number] {
-  if (i < PER_ROW * 3) return [(i % PER_ROW) * PAGE.column, Math.floor(i / PER_ROW) * PAGE.row];
-  const n = i - PER_ROW * 3;
-  return [BOARD.width + (n % 2) * PAGE.column, BOARD.y + Math.floor(n / 2) * PAGE.row];
-}
+const cell = (i: number): [x: number, y: number] => [
+  (i % PER_ROW) * COLUMN,
+  Math.floor(i / PER_ROW) * ROW,
+];
 
 /** The picture, and how wide each name is in it. */
 export interface Lettering {
@@ -30,11 +31,11 @@ export function drawSigns(family: string, names: string[], board: [string, strin
   ink.textBaseline = 'middle';
   ink.fillStyle = '#fff';
   ink.font = `700 108px ${family}`;
-  const most = PAGE.column - 24;
+  const most = COLUMN - 24;
   const widths = names.map((name) => Math.min(most, ink.measureText(name).width));
   names.forEach((name, i) => {
     const [left, top] = cell(i);
-    const [x, y] = [left + PAGE.column / 2, top + PAGE.row / 2];
+    const [x, y] = [left + COLUMN / 2, top + ROW / 2];
     ink.save();
     ink.shadowColor = 'rgba(255, 255, 255, 0.5)';
     ink.shadowBlur = 30;
@@ -92,10 +93,10 @@ export function signs(anchors: Record<Slug, Vec>, side: 1 | -1, widths: number[]
     grid.at(x * side, z, TURN);
     const from = cell(i);
     // A long name gets smaller letters, so that it hardly hangs over the roof.
-    const roof = Math.max(3, blocks[blocks.length - 1].w) * 1.25;
-    const scale = Math.min((sign.width * 1.5) / PAGE.column, roof / widths[i]);
-    const size: [number, number] = [PAGE.column * scale, PAGE.row * scale];
-    add(anchors[slug], size, from, [from[0] + PAGE.column, from[1] + PAGE.row], sign.colour, 0);
+    const roof = Math.max(3, sign.on?.w ?? blocks[blocks.length - 1].w) * 1.25;
+    const scale = Math.min((sign.width * 1.5) / COLUMN, roof / widths[i]);
+    const size: [number, number] = [COLUMN * scale, ROW * scale];
+    add(anchors[slug], size, from, [from[0] + COLUMN, from[1] + ROW], sign.colour, 0);
   });
   grid.at(PLOT.x * side, PLOT.z, TURN);
   add(

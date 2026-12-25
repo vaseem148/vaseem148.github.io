@@ -176,7 +176,7 @@ function Foundations({ locale, t }: { locale: Locale; t: Words }) {
     <section className="solid" id="foundations">
       <h2>{t.ground.heading}</h2>
       <p className="lead">{t.ground.text}</p>
-      <table className="piles">
+      <table className="piles" style={{ '--towers': SLUGS.length } as CSSProperties}>
         <colgroup>
           <col className="wide" />
           {SLUGS.map((slug) => (
@@ -213,7 +213,7 @@ function Foundations({ locale, t }: { locale: Locale; t: Words }) {
                     <span className="hidden">{used.has(slug) ? t.ground.uses : t.ground.not}</span>
                   </td>
                 ))}
-                <td className="many">{t.ground.count(used.size)}</td>
+                <td className="many">{t.ground.count(used.size, SLUGS.length)}</td>
               </tr>
             );
           })}

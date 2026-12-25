@@ -2,12 +2,12 @@
 
 **[vaseem148.github.io](https://vaseem148.github.io)** is the portfolio of Mohamed Vaseem, full stack developer.
 
-![A skyline at night. Fourteen towers with lit signs stand on a creek, and their lit windows are mirrored in the water.](public/og.jpg)
+![A skyline at dusk. Twenty towers with lit signs stand on a creek, and their lit windows are mirrored in the water.](public/og.jpg)
 
 It is a city on the water in Dubai, drawn live in the browser.
 
-- **Every tower is a project.** There are fourteen, each with its own shape, crown and sign.
-- **Every window is an automated test** of that project. The more tests, the taller the tower. Point at a window and it tells you which test it is.
+- **Every tower is a project.** There are twenty, each with its own shape, crown and sign.
+- **Every window is an automated test** of that project, 5,367 in all. The more tests, the taller the tower. Point at a window and it tells you which test it is.
 - **The sky is the one over Dubai right now.** The position of the sun is worked out from the date and the time, so the city has its sunrise, its sunset and its lights. The slider moves through the day.
 - **The last plot is empty**, with a crane and a board: "Your project could stand here".
 
@@ -31,6 +31,12 @@ The site is in English. An Arabic version, with the page and the city mirrored a
 | **Mizan**           | A whole company in one ledger that never tips       | 87    | [backend](https://github.com/vaseem148/End-to-End-Business-System_BE), [frontend](https://github.com/vaseem148/End-to-End-Business-System_FE)                                                                                                           |
 | **Majlis**          | Team chat that loses no message                     | 76    | [backend](https://github.com/vaseem148/Real-Time-Chat-App_Backend), [frontend](https://github.com/vaseem148/Real-Time-Chat-App_frontend)                                                                                                                |
 | **Sira**            | A CV score that shows its proof                     | 121   | [backend](https://github.com/vaseem148/AI-Resume-Analyzer_backend), [frontend](https://github.com/vaseem148/AI-Resume-Analyzer_frontend)                                                                                                                |
+| **Makhzan**         | Stock that stays right when everybody takes at once | 279   | [backend](https://github.com/vaseem148/inventory-management-system-be), [frontend](https://github.com/vaseem148/inventory-management-system-fe)                                                                                                         |
+| **Ratib**           | A payslip that explains every number                | 268   | [backend](https://github.com/vaseem148/uae-payroll-system-be), [frontend](https://github.com/vaseem148/uae-payroll-system-fe)                                                                                                                           |
+| **Daftar**          | A ledger that is fast and forgets nothing           | 784   | [backend](https://github.com/vaseem148/High-Frequency-Ledger-Double-Entry-Accounting-Core-BE), [frontend](https://github.com/vaseem148/High-Frequency-Ledger-Double-Entry-Accounting-Core-FE)                                                           |
+| **Nida**            | Say what is broken, and somebody is on the way      | 1,293 | [backend](https://github.com/vaseem148/Voice-First-Multimodal-Dispatch-Booking-Agent-BE), [frontend](https://github.com/vaseem148/Voice-First-Multimodal-Dispatch-Booking-Agent-FE)                                                                     |
+| **Masroof**         | Photograph a receipt, and the rest fills itself in  | 625   | [backend](https://github.com/vaseem148/expense-management-system-be), [frontend](https://github.com/vaseem148/expense-management-system-fe)                                                                                                             |
+| **Thaman**          | Prices that learn every night, and say why          | 463   | [backend](https://github.com/vaseem148/Dynamic-Pricing-Inventory-Balancing-Engine-be-), [frontend](https://github.com/vaseem148/Dynamic-Pricing-Inventory-Balancing-Engine-fe-)                                                                         |
 
 ## How it is made
 
@@ -58,8 +64,8 @@ pnpm dev          # http://localhost:3011
 | --------------- | ------------------------------------------------------------------------------------------------- |
 | `pnpm build`    | writes the finished site to `out/`                                                                |
 | `pnpm start`    | serves `out/` on port 3011                                                                        |
-| `pnpm test`     | unit tests: sun, sky before first paint, windows                                                  |
-| `pnpm drive`    | goes through the finished site in Chrome with 26 checks (run `pnpm build` and `pnpm start` first) |
+| `pnpm test`     | unit tests: sun, sky before first paint, windows, unrolled fronts                                 |
+| `pnpm drive`    | goes through the finished site in Chrome with 28 checks (run `pnpm build` and `pnpm start` first) |
 | `pnpm pictures` | takes the preview picture and the picture for browsers without 3D                                 |
 
 Add `?at=18:20` to the address to see the city at that time.
