@@ -24,6 +24,14 @@ export const SLUGS = [
   'nida',
   'masroof',
   'thaman',
+  'sanad',
+  'jawab',
+  'sufra',
+  'sama',
+  'khayt',
+  'barid',
+  'baqala',
+  'luqma',
 ] as const;
 
 export type Slug = (typeof SLUGS)[number];
@@ -244,10 +252,82 @@ export const TOWERS: Record<Slug, TowerSpec> = {
     facade: { frame: '#5d6874', glass: '#93a7b8', margins: [0.12, 0.1, 0.18], bars: 2 },
     sign: { text: 'ثمن', colour: '#fff3b0', width: 5 },
   },
+  // Answers with their source: a thread ties what the bot says to a page at the foot of the house.
+  sanad: {
+    x: 138.6,
+    z: -5,
+    blocks: [block(4, 3, 22)],
+    facade: { frame: '#5b7fb5', glass: '#a9c3e4', margins: [0.12, 0.14, 0.14], bars: 0 },
+    sign: { text: 'سند', colour: '#d7e6ff', width: 3.8 },
+  },
+  // An interview: seven slim houses, as high as a voice is loud.
+  jawab: {
+    x: 148.2,
+    z: -13,
+    blocks: [
+      block(1, 2, 3, 0, -4.65),
+      block(1, 2, 5, 0, -3.1),
+      block(1, 2, 8, 0, -1.55),
+      block(1, 2, 7, 0, 1.55),
+      block(1, 2, 2, 0, 3.1),
+      block(1, 2, 1, 0, 4.65),
+      block(1, 2, 9),
+    ],
+    facade: { frame: '#d06a5c', glass: '#e6b9af', margins: [0.16, 0.12, 0.14], bars: 0 },
+    sign: { text: 'جواب', colour: '#ffb3a4', width: 4.4, on: { x: 0, up: 1, back: 0, w: 5 } },
+  },
+  // A restaurant: the table on the roof is laid.
+  sufra: {
+    x: 158,
+    z: -4,
+    blocks: [block(6, 4, 7)],
+    facade: { frame: '#3f8a75', glass: '#a5cdb9', margins: [0.14, 0.16, 0.2], bars: 1 },
+    sign: { text: 'سفرة', colour: '#ffe6ad', width: 4 },
+  },
+  // An airline: the room of the controllers on a slim shaft, and an aircraft that has just left.
+  sama: {
+    x: 167,
+    z: -13,
+    blocks: [block(2, 2, 12), block(5, 3, 4, 12)],
+    facade: { frame: '#dde6ee', glass: '#6aa0df', margins: [0.06, 0.1, 0.12], bars: 0 },
+    sign: { text: 'سماء', colour: '#ffd29c', width: 3.8 },
+  },
+  // A laundry: a house of linen with a seam of red thread, and the reel on the roof.
+  khayt: {
+    x: 175,
+    z: -5,
+    blocks: [block(4, 3, 11)],
+    facade: { frame: '#eadfc9', glass: '#9fb2d8', margins: [0.18, 0.2, 0.16], bars: 1 },
+    sign: { text: 'خيط', colour: '#ffb9ad', width: 3.6 },
+  },
+  // A workflow engine: two post offices, and the glass tubes between them.
+  barid: {
+    x: 183.6,
+    z: -13,
+    blocks: [block(4, 3, 4, 0, -2.4), block(3, 3, 7, 0, 2.4)],
+    facade: { frame: '#a3b0b4', glass: '#c9dedb', margins: [0.2, 0.22, 0.12], bars: 1 },
+    sign: { text: 'بريد', colour: '#ffc2a6', width: 3.4 },
+  },
+  // The grocery at the corner, which brings a bag in fifteen minutes.
+  baqala: {
+    x: 193.4,
+    z: -4,
+    blocks: [block(7, 5, 7)],
+    facade: { frame: '#b4567f', glass: '#e3b8cb', margins: [0.13, 0.18, 0.2], bars: 1 },
+    sign: { text: 'بقالة', colour: '#ffd0e2', width: 4.6 },
+  },
+  // Food that is brought up to the door: the way of one order, along the street and up in the lift.
+  luqma: {
+    x: 203,
+    z: -13,
+    blocks: [block(5, 4, 17)],
+    facade: { frame: '#3b4d5a', glass: '#8fb0c2', margins: [0.1, 0.12, 0.14], bars: 1 },
+    sign: { text: 'لقمة', colour: '#ffc09a', width: 4.2 },
+  },
 };
 
 /** The empty plot at the end of the quay. */
-export const PLOT = { x: 143.4, z: -4, w: 7, d: 6 };
+export const PLOT = { x: 214.4, z: -4, w: 7, d: 6 };
 
 export interface PlacedBlock extends Block {
   /** The number of the first window of this block. */
@@ -314,6 +394,13 @@ const CROWN: Partial<Record<Slug, number>> = {
   nida: 15,
   masroof: 5.6,
   thaman: 9.6,
+  sanad: 7.8,
+  sufra: 6.4,
+  sama: 10.4,
+  khayt: 7,
+  barid: 6,
+  baqala: 9,
+  luqma: 7.6,
 };
 
 /** From which side a tower is seen best, and no neighbour stands in the way. A unit test looks after that. */
@@ -338,6 +425,14 @@ const YAW: Record<Slug, number> = {
   nida: 6,
   masroof: 12,
   thaman: 2,
+  sanad: 14,
+  jawab: 0,
+  sufra: 14,
+  sama: 0,
+  khayt: 14,
+  barid: 0,
+  baqala: 14,
+  luqma: 0,
 };
 
 /** In the mirrored city other neighbours stand in the way. */
@@ -350,10 +445,10 @@ const mirror = (view: View, rtl: boolean): View =>
 export function overview(frame: Frame): View {
   const aspect = frame.width / frame.height;
   const wide = aspect > 1.05;
-  const across = wide ? Math.max(216, 134 * aspect) : Math.max(114, 246 * aspect);
+  const across = wide ? Math.max(290, 134 * aspect) : Math.max(114, 246 * aspect);
   return mirror(
     {
-      x: wide ? 45 : 113 - across / 2,
+      x: wide ? 77 : 113 - across / 2,
       z: -8,
       height: wide ? 4.6 : 4.2,
       distance: across / (2 * TAN * aspect),

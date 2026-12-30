@@ -42,11 +42,13 @@ export interface Lamp {
   beat: number;
 }
 
-/** Points on roofs where something moves: the dish, the searchlight, the bridges. */
+/** Points on roofs where something moves: the dish, the searchlight, the bridges, and ways with corners. */
 export interface Anchors {
   dish: Vec;
   light: Vec;
   bridges: { from: Vec; to: Vec; colour: string }[];
+  /** Here the sparks follow each other in one direction. */
+  ways: { points: Vec[]; colour: string; sparks: number; seconds: number }[];
   signs: Record<Slug, Vec>;
 }
 
@@ -80,6 +82,7 @@ export function buildCity(side: 1 | -1, widths: number[]): City {
     dish: [0, 0, 0],
     light: [0, 0, 0],
     bridges: [],
+    ways: [],
     signs: {} as Record<Slug, Vec>,
   };
 

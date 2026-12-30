@@ -7,9 +7,11 @@ export const LAMP_Z = 5.6;
 /** Where the quay ends and the water begins. */
 export const EDGE = 7.4;
 /** The first and the last lamp; railing, palms and gardens reach as far. The city grows to one side only. */
-const LAMPS = { from: -23, to: 41 };
+const LAMPS = { from: -23, to: 55 };
 /** The middle of all that is built, for the plain and the town behind it. */
-export const MIDDLE = 45;
+export const MIDDLE = 79;
+/** How far the boat goes before it begins again on the other side. */
+export const LANE = 360;
 
 const STREET = '#ffb56a';
 const DANGER = '#ff3b2e';
@@ -38,12 +40,12 @@ export function quay(m: Shape, lamps: Lamp[], side: 1 | -1, random: () => number
   for (let i = LAMPS.from; i < LAMPS.to; i++) {
     const x = ((i + 0.5) * LAMP_SPACING + (random() - 0.5) * 0.8) * side;
     // Nothing grows in front of the board of the empty plot.
-    if (Math.abs(x * side - PLOT.x) > 6)
+    if (Math.abs(x * side - PLOT.x) > 7.4)
       palm(m, [x, LAMP_Z - 1.1 - random() * 0.8], 2.6 + random() * 0.9, random);
     if (i % 2 === 0) m.box(x + 1.3, QUAY, LAMP_Z + 0.3, 1, 0.24, 0.3, '#8d6f52');
   }
   // Low gardens between the towers.
-  for (let i = 0; i < 92; i++) {
+  for (let i = 0; i < 113; i++) {
     const x = (first + 4 + i * 3.5 + random()) * side;
     const z = 2.4 - random() * 1.5;
     const colour = i % 3 ? '#5c7448' : '#738a55';
@@ -201,9 +203,9 @@ export function farAway(m: Shape, side: 1 | -1, random: () => number) {
       if (random() > 0.6) m.box(0.4, QUAY + height, 0, w * 0.5, height * 0.18, 2, '#8f949a');
     }
   };
-  row(72, -48, 430, 4, 15);
-  row(84, -92, 540, 6, 27);
-  row(88, -150, 680, 10, 46);
+  row(86, -48, 510, 4, 15);
+  row(98, -92, 630, 6, 27);
+  row(102, -150, 780, 10, 46);
 }
 
 /** An abra: the wooden boat that crosses the creek for one dirham. */

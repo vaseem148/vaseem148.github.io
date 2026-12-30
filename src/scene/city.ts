@@ -32,7 +32,8 @@ import { FIELD, FLOOR, QUAY, SLUGS, TOWERS, TURN, type Slug, type View } from '@
 import { dish } from './crowns';
 import * as glsl from './glsl';
 import { buildCity, geometry, toGrid, type City as Model } from './model';
-import { boat, EDGE, LAMP_SPACING, LAMP_Z, MIDDLE } from './shore';
+import { along } from './shape';
+import { boat, EDGE, LAMP_SPACING, LAMP_Z, LANE, MIDDLE } from './shore';
 import { drawSigns } from './signs';
 
 /** The direction in which the camera looks: a little south of west, where the sun goes down. */
@@ -200,14 +201,19 @@ export class City {
     this.beam = add(new Mesh(cone, beam), 5);
     this.beam.position.set(...this.model.anchors.light);
 
-    // Sparks that cross the bridges, two on each: files and money on their way.
-    const { bridges } = this.model.anchors;
+    // Sparks that cross the bridges, two on each: files and money on their way. Behind them come those that follow
+    // a way with corners: capsules, a bag that goes up in the lift.
+    const { bridges, ways } = this.model.anchors;
+    const sparks = [
+      ...bridges.flatMap(({ colour }) => [colour, colour].map((c) => ({ colour: c, size: 0.9 }))),
+      ...ways.flatMap(({ colour, sparks: n }) => new Array(n).fill({ colour, size: 1.5 })),
+    ];
     this.pulses = add(
       new Points(
         geometry({
-          position: [new Array(bridges.length * 6).fill(0), 3],
-          tone: [bridges.flatMap(({ colour }) => [...linear(colour), 1, ...linear(colour), 1]), 4],
-          size: [new Array(bridges.length * 2).fill(0.9), 1],
+          position: [new Array(sparks.length * 3).fill(0), 3],
+          tone: [sparks.flatMap(({ colour }) => [...linear(colour), 1]), 4],
+          size: [sparks.map(({ size }) => size), 1],
         }),
         lamps,
       ),
@@ -502,7 +508,7 @@ export class City {
     this.beam.updateMatrixWorld();
 
     // From one end of the quay to the other; in Arabic both ends have changed places.
-    const lane = ((t * 0.55 + 130) % 290) - 145;
+    const lane = ((t * 0.55 + LANE * 0.45) % LANE) - LANE / 2;
     this.boat.scale.setScalar(0.95);
     this.boat.position.set(
       lane + (this.options.rtl ? -MIDDLE : MIDDLE),
@@ -512,7 +518,8 @@ export class City {
     this.boat.rotation.set(Math.sin(t * 0.7) * 0.02, -0.06, Math.sin(t * 0.8) * 0.015);
 
     const points = this.pulses.geometry.attributes.position;
-    this.model.anchors.bridges.forEach(({ from: a, to: b }, i) => {
+    const { bridges, ways } = this.model.anchors;
+    bridges.forEach(({ from: a, to: b }, i) => {
       for (const way of [0, 1]) {
         const k = (t * (0.45 + i * 0.12) + way * 0.5 + i * 0.3) % 1;
         const u = (i + way) % 2 ? 1 - k : k;
@@ -522,6 +529,10 @@ export class City {
         );
       }
     });
+    let next = bridges.length * 2;
+    for (const { points: way, sparks, seconds } of ways)
+      for (let i = 0; i < sparks; i++)
+        points.setXYZ(next++, ...along(way, (t / seconds + i / sparks) % 1));
     points.needsUpdate = true;
 
     const lift = this.facade.uniforms.uLift.value as number[];

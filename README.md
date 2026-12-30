@@ -2,12 +2,12 @@
 
 **[vaseem148.github.io](https://vaseem148.github.io)** is the portfolio of Mohamed Vaseem, full stack developer.
 
-![A skyline at dusk. Twenty towers with lit signs stand on a creek, and their lit windows are mirrored in the water.](public/og.jpg)
+![A skyline at dusk. Twenty-eight towers with lit signs stand on a creek, and their lit windows are mirrored in the water.](public/og.jpg)
 
 It is a city on the water in Dubai, drawn live in the browser.
 
-- **Every tower is a project.** There are twenty, each with its own shape, crown and sign.
-- **Every window is an automated test** of that project, 5,367 in all. The more tests, the taller the tower. Point at a window and it tells you which test it is.
+- **Every tower is a project.** There are twenty-eight, each with its own shape, crown and sign.
+- **Every window is an automated test** of that project, 6,154 in all. The more tests, the taller the tower. Point at a window and it tells you which test it is.
 - **The sky is the one over Dubai right now.** The position of the sun is worked out from the date and the time, so the city has its sunrise, its sunset and its lights. The slider moves through the day.
 - **The last plot is empty**, with a crane and a board: "Your project could stand here".
 
@@ -37,6 +37,14 @@ The site is in English. An Arabic version, with the page and the city mirrored a
 | **Nida**            | Say what is broken, and somebody is on the way      | 1,293 | [backend](https://github.com/vaseem148/Voice-First-Multimodal-Dispatch-Booking-Agent-BE), [frontend](https://github.com/vaseem148/Voice-First-Multimodal-Dispatch-Booking-Agent-FE)                                                                     |
 | **Masroof**         | Photograph a receipt, and the rest fills itself in  | 625   | [backend](https://github.com/vaseem148/expense-management-system-be), [frontend](https://github.com/vaseem148/expense-management-system-fe)                                                                                                             |
 | **Thaman**          | Prices that learn every night, and say why          | 463   | [backend](https://github.com/vaseem148/Dynamic-Pricing-Inventory-Balancing-Engine-be-), [frontend](https://github.com/vaseem148/Dynamic-Pricing-Inventory-Balancing-Engine-fe-)                                                                         |
+| **Sanad**           | A website chat that shows where it is written       | 151   | [backend](https://github.com/vaseem148/RAG-Chatbot-SaaS-be), [frontend](https://github.com/vaseem148/RAG-Chatbot-SaaS-fe)                                                                                                                               |
+| **Jawab**           | Practise the interview out loud                     | 105   | [backend](https://github.com/vaseem148/AI-Mock-Interview-be), [frontend](https://github.com/vaseem148/AI-Mock-Interview-fe)                                                                                                                             |
+| **Sufra**           | When the internet goes, dinner goes on              | 70    | [backend](https://github.com/vaseem148/Restaurant-POS-QR-Ordering-be), [frontend](https://github.com/vaseem148/Restaurant-POS-QR-Ordering-fe)                                                                                                           |
+| **Sama**            | Which side has the sunset?                          | 80    | [backend](https://github.com/vaseem148/Flight-Booking-System-be), [frontend](https://github.com/vaseem148/Flight-Booking-System-fe)                                                                                                                     |
+| **Khayt**           | A laundry in which nothing gets lost                | 76    | [backend](https://github.com/vaseem148/SaaS-Laundry-Management-System_backend), [frontend](https://github.com/vaseem148/SaaS-Laundry-Management-System_frontend)                                                                                        |
+| **Barid**           | An order comes in, the rest happens by itself       | 70    | [backend](https://github.com/vaseem148/Event-Driven-Workflow-Automation-Engine-BE), [frontend](https://github.com/vaseem148/Event-Driven-Workflow-Automation-Engine-FE)                                                                                 |
+| **Baqala**          | Groceries at the door when they were promised       | 82    | [backend](https://github.com/vaseem148/Quick-Commerce-Grocery-BE), [frontend](https://github.com/vaseem148/Quick-Commerce-Grocery-FE)                                                                                                                   |
+| **Luqma**           | Dinner, followed up to the right floor              | 153   | [backend](https://github.com/vaseem148/Food-Delivery-Platform-BE), [frontend](https://github.com/vaseem148/Food-Delivery-Platform-FE)                                                                                                                   |
 
 ## How it is made
 

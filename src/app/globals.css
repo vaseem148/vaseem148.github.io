@@ -358,7 +358,7 @@ dl {
   content: '';
 }
 
-/* Twenty names have no room side by side, so every second one stands one line lower. */
+/* There is no room for so many names side by side, so every second one stands a line lower. */
 .quay a:nth-child(even) {
   inset-block-start: 37px;
   padding-block: 2px 10px;
@@ -719,7 +719,7 @@ dl {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  width: clamp(18px, 2.1vw, 34px);
+  width: clamp(12px, 1.72vw, 34px);
   height: 58px;
 }
 
@@ -782,6 +782,7 @@ dl {
 
 .piles thead a {
   display: grid;
+  grid-template-columns: 100%;
   justify-items: center;
   align-content: end;
   gap: 8px;
@@ -792,6 +793,7 @@ dl {
 }
 
 .piles thead a span:not(.tower) {
+  line-height: 1;
   writing-mode: vertical-rl;
 }
 
@@ -799,8 +801,10 @@ dl {
   text-decoration: underline;
 }
 
+/* Whole windows only: each one is 7px wide with its gap. */
 .piles .tower {
-  width: 46%;
+  width: 14px;
+  width: round(46%, 7px);
   height: max(10px, var(--high) * 172px);
   background-image:
     linear-gradient(var(--sheet) 2px, transparent 2px),
@@ -812,14 +816,11 @@ dl {
 }
 
 .piles tbody th {
-  padding: 0 16px 0 0;
+  padding-block: 0;
+  padding-inline: 0 16px;
   font-weight: 500;
   line-height: 1.25;
   text-align: start;
-}
-
-[dir='rtl'] .piles tbody th {
-  padding: 0 0 0 16px;
 }
 
 .piles tbody td {
@@ -1240,7 +1241,11 @@ h1.both.long {
 
   .top {
     padding-block: 10px 30px;
-    background: linear-gradient(rgb(var(--scrim) / 0.6), rgb(var(--scrim) / 0));
+    background: linear-gradient(
+      rgb(var(--scrim) / 0.86),
+      rgb(var(--scrim) / 0.76) 46px,
+      rgb(var(--scrim) / 0)
+    );
   }
 
   .top ul {
@@ -1394,20 +1399,24 @@ h1.both.long {
 
   .piles thead a {
     height: 196px;
+    font-size: clamp(0.625rem, 2.9vw, 0.8125rem);
   }
 
   .piles .tower {
-    width: 62%;
+    width: 7px;
+    width: round(56%, 7px);
     height: max(8px, var(--high) * 116px);
   }
 
   .piles tbody th {
-    grid-column: 1 / -5;
+    grid-column: 1 / -6;
     padding-block: 10px 6px;
+    padding-inline-end: 0;
+    font-size: 0.9375rem;
   }
 
   .piles .many {
-    grid-column: -5 / -1;
+    grid-column: -6 / -1;
     grid-row: 1;
     height: auto;
     padding-block: 10px 6px;

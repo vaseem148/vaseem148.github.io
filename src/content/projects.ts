@@ -1864,6 +1864,770 @@ export const PROJECTS: Record<Slug, Project> = {
       ],
     },
   },
+  sanad: {
+    name: 'Sanad',
+    short: 'Sanad',
+    arabic: 'سند',
+    repos: { api: `${github}/RAG-Chatbot-SaaS-be`, web: `${github}/RAG-Chatbot-SaaS-fe` },
+    pictures: ['start', 'source', 'conflicts', 'exam'],
+    proof: [
+      {
+        lit: 21,
+        of: 25,
+        value: '21/25',
+        en: 'the answer was there, and Sanad gave it',
+        ar: 'كان الجواب موجوداً، وأعطاه سند',
+      },
+      {
+        lit: 13,
+        of: 15,
+        value: '13/15',
+        en: 'there was no answer, and Sanad said so',
+        ar: 'لم يكن هناك جواب، وقال سند ذلك',
+      },
+    ],
+    en: {
+      line: 'A website chat that shows where it is written',
+      pitch:
+        'A company uploads its documents and puts one line of HTML on its website. From then on visitors get answers with the sentence behind them, and a click opens the page and marks it. When the documents say nothing, the bot says “I don’t know”. Somebody writes that answer once, and the next visitor gets it.',
+      form: 'On the roof is what the bot says, and a yellow thread runs down to the page it was taken from. Sanad is the document that stands behind a claim.',
+      hard: {
+        title: 'When is it better to say nothing?',
+        text: [
+          'A search always comes back with something. Ask an internet provider whether it sells SIM cards, and the nearest passage is about routers. It sounds related and answers nothing, and a chatbot that passes it on has just invented a product.',
+          'So a judge stands between the search and the answer: a small model that reads the best six passages together with the question. A plain rule helps it: whoever asks for Nest 300 gets no answer from a page that knows only Nest 100 and Nest 200. If that is not enough, the bot says “I don’t know” and shows the nearest thing it has found.',
+        ],
+      },
+      proof: '40 questions were put aside while Sanad was being tuned, and asked once:',
+      facts: [
+        { value: '0.6 s', text: 'to an answer, on a laptop without a graphics card' },
+        {
+          value: '5',
+          text: 'languages, one of them Tamil in Latin letters, also when the documents are in English',
+        },
+        { value: '19.7 KB', text: 'is all that the chat adds to somebody’s website' },
+      ],
+      layers: [
+        {
+          name: 'Browser',
+          text: 'Next.js and React for the team, Preact for the chat on other people’s websites',
+        },
+        { name: 'API', text: 'FastAPI: workspaces, roles, API keys and signed webhooks' },
+        { name: 'Search', text: 'By meaning and by words at the same time, merged by rank' },
+        {
+          name: 'Judge',
+          text: 'Small models in ONNX Runtime. Then Claude writes, or sentences are quoted',
+        },
+        { name: 'PostgreSQL', text: 'Vectors, words, jobs and events. It is the only service' },
+      ],
+      pictures: [
+        'The question, the answer and the page it is written on',
+        'A price list, opened at the sentence that was quoted',
+        'Two documents that name different numbers for the same thing',
+        'An exam with 60 questions, sat again after every change',
+      ],
+    },
+    ar: {
+      line: 'محادثة لموقعك تُريك أين كُتب الجواب',
+      pitch:
+        'ترفع الشركة مستنداتها وتضع سطر HTML واحداً في موقعها. بعدها يحصل الزوار على أجوبة معها الجملة التي أُخذت منها، وبنقرة تُفتح الصفحة وتُعلَّم الجملة فيها. وحين لا تقول المستندات شيئاً يقول الروبوت «لا أعرف». يكتب أحدهم ذلك الجواب مرة واحدة، فيحصل عليه الزائر التالي.',
+      form: 'على السطح ما يقوله الروبوت، وخيط أصفر ينزل إلى الصفحة التي أُخذ منها. والسند هو ما يقف وراء القول.',
+      hard: {
+        title: 'متى يكون السكوت أفضل؟',
+        text: [
+          'البحث يعود دائماً بشيء. اسأل مزوّد إنترنت إن كان يبيع شرائح هاتف، فأقرب فقرة تتحدث عن أجهزة التوجيه. تبدو قريبة من السؤال ولا تجيب عنه، والروبوت الذي يمررها يكون قد اخترع منتجاً للتو.',
+          'لذلك يقف حَكَم بين البحث والجواب: نموذج صغير يقرأ أفضل ستة مقاطع مع السؤال. وتساعده قاعدة بسيطة: من يسأل عن Nest 300 لا يأخذ جواباً من صفحة لا تعرف إلا Nest 100 وNest 200. وإن لم يكفِ ذلك يقول الروبوت «لا أعرف» ويعرض أقرب ما وجده.',
+        ],
+      },
+      proof: 'وُضع 40 سؤالاً جانباً أثناء ضبط سند، وطُرحت عليه مرة واحدة:',
+      facts: [
+        { value: '0.6 ثانية', text: 'حتى يأتي الجواب، على حاسوب محمول بلا بطاقة رسوميات' },
+        {
+          value: '5',
+          text: 'لغات، منها التاميلية بأحرف لاتينية، حتى لو كانت المستندات بالإنجليزية',
+        },
+        { value: '19.7 KB', text: 'هي كل ما تضيفه المحادثة إلى موقع الشركة' },
+      ],
+      layers: [
+        { name: 'المتصفح', text: 'Next.js وReact للفريق، وPreact للمحادثة في مواقع الآخرين' },
+        { name: 'الخادم', text: 'FastAPI: مساحات عمل وأدوار ومفاتيح وإشعارات موقّعة' },
+        { name: 'البحث', text: 'بالمعنى وبالكلمات في الوقت نفسه، ثم يُدمجان بحسب الترتيب' },
+        {
+          name: 'الحَكَم',
+          text: 'نماذج صغيرة في ONNX Runtime. ثم يكتب Claude أو تُقتبس الجمل كما هي',
+        },
+        { name: 'PostgreSQL', text: 'المتجهات والكلمات والمهام والأحداث. وهي الخدمة الوحيدة' },
+      ],
+      pictures: [
+        'السؤال والجواب والصفحة التي كُتب فيها',
+        'قائمة أسعار مفتوحة عند الجملة المقتبسة',
+        'مستندان يذكران رقمين مختلفين للشيء نفسه',
+        'امتحان من 60 سؤالاً يُعاد بعد كل تغيير',
+      ],
+    },
+  },
+  jawab: {
+    name: 'Jawab',
+    short: 'Jawab',
+    arabic: 'جواب',
+    repos: { api: `${github}/AI-Mock-Interview-be`, web: `${github}/AI-Mock-Interview-fe` },
+    pictures: ['room', 'board', 'desk', 'practice'],
+    proof: [{ lit: 85, of: 91 }],
+    en: {
+      line: 'Practise the interview out loud',
+      pitch:
+        'You talk into the microphone. The interviewer hears when you have finished and asks again when something is missing. Afterwards a report points at your own words, and weak answers come back until they work. A teacher can open a room for everybody in class, listen live, and ask questions with their own voice.',
+      form: 'Seven houses, each as high as the voice is loud. Jawab means answer.',
+      hard: {
+        title: 'Whose turn is it?',
+        text: [
+          'People stop in the middle of a sentence to think, and nobody says “over”. A fixed pause is wrong either way: after one second the machine cuts them off, after three it feels dead.',
+          'A small model listens to the last eight seconds and says how finished they sound. If it is sure, 1.1 seconds of silence are enough, otherwise it waits up to 3.6. It is still wrong sometimes, so being wrong has to be cheap: whoever goes on talking is not interrupted, both parts become one answer, and from then on the interviewer waits longer for this person.',
+        ],
+      },
+      proof:
+        'Most recognisers clean every “um” away, and then there is nothing left to practise. In recordings of real meetings people said it 91 times. Each window is one of them, lit if it was heard. Seven more were heard where there was none.',
+      facts: [
+        {
+          value: '1.8 s',
+          text: 'from your last word to the first sound of the interviewer, with the pause that shows you have finished',
+        },
+        { value: '83%', text: 'of 246 verdicts were the same as a person’s' },
+        { value: '0', text: 'recordings leave the server, and it needs no graphics card' },
+      ],
+      layers: [
+        { name: 'Browser', text: 'SvelteKit: a long word is set wide, a loud one heavy' },
+        { name: 'Line', text: 'WebSockets carry the sound, also to whoever listens in' },
+        {
+          name: 'Ear and voice',
+          text: 'ONNX Runtime on an ordinary processor: whose turn it is, and every “um”',
+        },
+        {
+          name: 'Judge',
+          text: 'Which points were made. Claude, if it is used, gets text and never sound',
+        },
+        {
+          name: 'PostgreSQL',
+          text: 'Answers and recordings. Delete a person, and the voice is gone, too',
+        },
+      ],
+      pictures: [
+        'The room, and your words while you say them',
+        'A whole class on one board',
+        'Listening in, with a button to ask something yourself',
+        'What should be answered again today',
+      ],
+    },
+    ar: {
+      line: 'تدرّب على المقابلة بصوت عالٍ',
+      pitch:
+        'تتحدث في الميكروفون. ويسمع المُحاور متى انتهيت، ويسأل مرة أخرى حين ينقص شيء. ثم يشير التقرير إلى كلماتك أنت، وتعود الإجابات الضعيفة حتى تنجح. ويمكن للمعلم أن يفتح غرفة لكل طالب في الصف، ويستمع مباشرة، ويسأل بصوته.',
+      form: 'سبعة بيوت، يرتفع كل منها بقدر ما يعلو الصوت في أثناء الجواب.',
+      hard: {
+        title: 'دور مَن الآن؟',
+        text: [
+          'يتوقف الناس في منتصف الجملة ليفكروا، ولا أحد يقول «انتهيت». والانتظار الثابت خطأ في الحالتين: بعد ثانية واحدة يقاطعهم الجهاز، وبعد ثلاث ثوانٍ تبدو المحادثة ميتة.',
+          'يستمع نموذج صغير إلى آخر ثماني ثوانٍ ويقول كم تبدو الجملة منتهية. إن كان متأكداً تكفي 1.1 ثانية من الصمت، وإلا انتظر حتى 3.6 ثانية. ومع ذلك يخطئ أحياناً، فيجب أن يكون الخطأ رخيصاً: من يواصل الكلام لا يُقاطَع، ويصبح الجزآن جواباً واحداً، ومنذ ذلك الحين ينتظر المُحاور هذا الشخص مدة أطول.',
+        ],
+      },
+      proof:
+        'تحذف معظم برامج التعرّف على الكلام كل «أممم»، فلا يبقى شيء يُتدرَّب عليه. في تسجيلات اجتماعات حقيقية قالها الناس 91 مرة. كل نافذة واحدة منها، وهي مضاءة إن سُمعت. وسُمعت سبع أخرى لم يقلها أحد.',
+      facts: [
+        {
+          value: '1.8 ثانية',
+          text: 'من كلمتك الأخيرة إلى أول صوت من المُحاور، ومعها الصمت الذي يدل على أنك انتهيت',
+        },
+        { value: '83%', text: 'من 246 حكماً كانت مطابقة لحكم إنسان' },
+        { value: '0', text: 'تسجيلات تغادر الخادم، وهو لا يحتاج إلى بطاقة رسوميات' },
+      ],
+      layers: [
+        { name: 'المتصفح', text: 'SvelteKit: الكلمة الطويلة عريضة والعالية سميكة' },
+        { name: 'الخط', text: 'ينقل WebSocket الصوت، ولمن يستمع أيضاً' },
+        {
+          name: 'الأذن والصوت',
+          text: 'ONNX Runtime على معالج عادي: دور مَن الآن، وكل «أممم»',
+        },
+        {
+          name: 'الحَكَم',
+          text: 'أي النقاط ذُكرت. وإن استُخدم Claude فهو يحصل على نص لا على صوت',
+        },
+        { name: 'PostgreSQL', text: 'الأجوبة والتسجيلات. احذف شخصاً فيختفي صوته أيضاً' },
+      ],
+      pictures: [
+        'الغرفة وكلماتك وأنت تقولها',
+        'صف كامل على لوحة واحدة',
+        'الاستماع إلى غرفة، مع زر لتسأل بنفسك',
+        'ما ينبغي أن يُجاب عنه اليوم مرة أخرى',
+      ],
+    },
+  },
+  sufra: {
+    name: 'Sufra',
+    short: 'Sufra',
+    arabic: 'سفرة',
+    repos: {
+      api: `${github}/Restaurant-POS-QR-Ordering-be`,
+      web: `${github}/Restaurant-POS-QR-Ordering-fe`,
+    },
+    pictures: ['till', 'cut', 'tongues', 'tax'],
+    proof: [{ lit: 100, of: 100 }],
+    en: {
+      line: 'When the internet goes, dinner goes on',
+      pitch:
+        'Till, kitchen screen and a menu on the guest’s phone, for a restaurant in Dubai. Without a connection the orders still reach the kitchen, and every guest still gets a tax invoice with 5% VAT and the right number. When the line is back, everything finds its way to the server by itself.',
+      form: 'The table is laid, with a white cloth, a blue hem and a brass dome. Sufra is the cloth that families eat on together.',
+      hard: {
+        title: 'Two tills, one table, no line',
+        text: [
+          'Without a connection two people do things that do not fit together: one till cancels a plate, and the other one writes the bill for it. The clocks of the tablets are minutes apart. And a tax invoice needs the next number while there is nobody to ask for it.',
+          'So nobody edits an order. Every device writes down what it did, in a signed journal of its own, and keeps a copy of everybody else’s. From the same journals all of them work out the same table, and each till counts its invoices in a row of its own. If one falls into the water, the kitchen screen still has them.',
+        ],
+      },
+      proof:
+        '10,000 made-up evenings: lines are cut with messages on the way, clocks are up to two minutes apart, and on every third evening a till dies for good. Each window is a hundred of them. Lit: no plate, no number and no fils was missing.',
+      facts: [
+        {
+          value: '70 ms',
+          text: 'from the till to the kitchen with the server switched off. With the server it is 60',
+        },
+        {
+          value: '267,670',
+          text: 'tax invoices in those evenings, and not one number missing in between',
+        },
+        { value: '8 MB', text: 'is the whole program. It needs no database and 12 MB of memory' },
+      ],
+      layers: [
+        { name: 'Browser', text: 'Preact and IndexedDB: till, kitchen, guest menu and office' },
+        { name: 'Tablets', text: 'WebRTC: they talk to each other when the server is silent' },
+        {
+          name: 'Rules',
+          text: 'One library in Rust, on the server and as WebAssembly on the till',
+        },
+        { name: 'Server', text: 'axum: checks every signature and passes on what is new' },
+        { name: 'redb', text: 'One file with the journals, in which nothing is ever changed' },
+      ],
+      pictures: [
+        'The hall: every plate on its table, and how long it still takes',
+        'The plug is pulled, and the server hears nothing',
+        'One ticket for five cooks, each in their own language',
+        'A tax invoice that did not have to wait',
+      ],
+    },
+    ar: {
+      line: 'ينقطع الإنترنت ويستمر العشاء',
+      pitch:
+        'صندوق وشاشة مطبخ وقائمة طعام على هاتف الضيف، لمطعم في دبي. تصل الطلبات إلى المطبخ حتى من دون اتصال، ويحصل كل ضيف على فاتورة ضريبية بنسبة 5% وبالرقم الصحيح. وحين يعود الخط يصل كل شيء إلى الخادم من تلقاء نفسه.',
+      form: 'المائدة جاهزة: مفرش أبيض بحافة زرقاء وغطاء من نحاس. والسفرة هي ما تجتمع حوله العائلة.',
+      hard: {
+        title: 'صندوقان وطاولة واحدة بلا اتصال',
+        text: [
+          'من دون اتصال يفعل شخصان أشياء لا تتوافق: صندوق يلغي طبقاً، والآخر يكتب فاتورته. وساعات الأجهزة متباعدة بدقائق. والفاتورة الضريبية تحتاج إلى الرقم التالي وليس هناك من يُسأل عنه.',
+          'لذلك لا يعدّل أحد طلباً. يكتب كل جهاز ما فعله في سجل موقّع خاص به، ويحتفظ بنسخة من سجلات الآخرين. ومن السجلات نفسها تستنتج الأجهزة كلها الطاولة نفسها، ويعدّ كل صندوق فواتيره في سلسلة خاصة به. وإن سقط أحدها في الماء بقيت فواتيره لدى شاشة المطبخ.',
+        ],
+      },
+      proof:
+        '10,000 أمسية مختلقة: تنقطع الخطوط والرسائل في الطريق، وتختلف الساعات حتى دقيقتين، وفي أمسية من كل ثلاث يتعطل صندوق نهائياً. كل نافذة مئة أمسية. والمضاءة: لم ينقص طبق ولا رقم ولا فلس.',
+      facts: [
+        {
+          value: '70 ملّي ثانية',
+          text: 'من الصندوق إلى المطبخ والخادم مطفأ. ومع الخادم 60',
+        },
+        { value: '267,670', text: 'فاتورة ضريبية في تلك الأمسيات، ولم ينقص بينها رقم واحد' },
+        {
+          value: '8 MB',
+          text: 'هو حجم البرنامج كله. لا يحتاج إلى قاعدة بيانات، وتكفيه 12 ميغابايت من الذاكرة',
+        },
+      ],
+      layers: [
+        { name: 'المتصفح', text: 'Preact وIndexedDB: الصندوق والمطبخ وقائمة الضيف والمكتب' },
+        { name: 'الأجهزة', text: 'WebRTC: يتحدث بعضها إلى بعض حين يصمت الخادم' },
+        {
+          name: 'القواعد',
+          text: 'مكتبة واحدة بلغة Rust، على الخادم وبصيغة WebAssembly على الصندوق',
+        },
+        { name: 'الخادم', text: 'axum: يفحص كل توقيع ويمرر الجديد' },
+        { name: 'redb', text: 'ملف واحد فيه السجلات، ولا يُغيَّر فيه شيء أبداً' },
+      ],
+      pictures: [
+        'الصالة: كل طبق على طاولته، وكم بقي له',
+        'سُحب القابس، والخادم لا يسمع شيئاً',
+        'تذكرة واحدة لخمسة طهاة، كل بلغته',
+        'فاتورة ضريبية لم تضطر إلى الانتظار',
+      ],
+    },
+  },
+  sama: {
+    name: 'Sama',
+    short: 'Sama',
+    arabic: 'سماء',
+    repos: {
+      api: `${github}/Flight-Booking-System-be`,
+      web: `${github}/Flight-Booking-System-fe`,
+    },
+    pictures: ['start', 'seats', 'map', 'fleet'],
+    proof: [{ lit: 29, of: 29 }],
+    en: {
+      line: 'Which side has the sunset?',
+      pitch:
+        'An airline with 71 aircraft and 53 cities that shows you the sky before you choose a seat: on which side the sun goes down, when the moon comes up, who sees Mount Everest. Behind it is everything from the fare to the boarding pass, and a desk where flights are delayed and cancelled, with all that follows from it.',
+      form: 'A control tower, and an aircraft that has just left. Sama means sky.',
+      hard: {
+        title: 'The bank does not answer',
+        text: [
+          '24 people fight for the same seats, and the bank loses every second answer. Nobody knows then whether the money was taken. And twice a second the server is killed.',
+          'A seat is a row with the flight and the seat as its key, so whoever writes it first has it. A payment is written down before the bank is asked, under a key of its own, and asked about under the same key until there is an answer. The tickets and the errand “take the money” go to the disk together, or not at all.',
+        ],
+      },
+      proof:
+        'In twelve seconds of such a sale the real program was killed 29 times. Each window is one of them, and lit, because it came back and went on. In the end no seat had two owners, and our books and those of the bank said the same: AED 1,133,050.',
+      facts: [
+        {
+          value: '15 s',
+          text: 'is how far sunrise and sunset are off on average, against the tables of the US Naval Observatory',
+        },
+        { value: '3 ms', text: 'for a search, with the sky of every flight in it' },
+        {
+          value: '101',
+          text: 'mountains, rivers, islands and cities are announced, with their minute and their side',
+        },
+      ],
+      layers: [
+        {
+          name: 'Browser',
+          text: 'Vue: the sky as a picture, the cabin, and a globe with every flight',
+        },
+        { name: 'API', text: 'Rust and axum: fares, seats, payments and the day of departure' },
+        {
+          name: 'Airline',
+          text: 'A library without a clock: sun, moon, timetable and who flies what',
+        },
+        { name: 'Bank', text: 'Difficult on purpose: it is slow, says no and loses answers' },
+        { name: 'SQLite', text: 'One file for the airline, and another one for the bank' },
+      ],
+      pictures: [
+        'Tomorrow’s way to London, with the sunset on the left',
+        'The cabin, and the view from both sides of it',
+        'Who is in the air, and where it is night',
+        'One line for every aircraft, in the colours of its sky',
+      ],
+    },
+    ar: {
+      line: 'على أي جانب يكون الغروب؟',
+      pitch:
+        'شركة طيران لها 71 طائرة و53 مدينة، تُريك السماء قبل أن تختار مقعدك: على أي جانب تغرب الشمس، ومتى يطلع القمر، ومن يرى جبل إيفرست. ووراء ذلك كل شيء من السعر إلى بطاقة الصعود، ومكتب تُؤخَّر فيه الرحلات وتُلغى بكل ما يترتب على ذلك.',
+      form: 'برج مراقبة، وطائرة أقلعت للتو نحو السماء.',
+      hard: {
+        title: 'المصرف لا يجيب',
+        text: [
+          'يتنافس 24 شخصاً على المقاعد نفسها، ويضيع جواب من كل جوابين يرسلهما المصرف. ولا أحد يعرف عندئذ هل أُخذ المال. ومرتين في الثانية يُوقَف الخادم قسراً.',
+          'المقعد سطر مفتاحه الرحلة ورقم المقعد، فمن يكتبه أولاً يملكه. وتُسجَّل الدفعة قبل سؤال المصرف بمفتاح خاص بها، ويُعاد السؤال عنها بالمفتاح نفسه حتى يأتي الجواب. وتُكتب التذاكر ومهمة «خذ المال» على القرص معاً، أو لا تُكتب أبداً.',
+        ],
+      },
+      proof:
+        'في اثنتي عشرة ثانية من بيع كهذا أُوقف البرنامج الحقيقي 29 مرة. كل نافذة واحدة منها، وهي مضاءة لأنه عاد وواصل. وفي النهاية لم يكن لأي مقعد مالكان، وقالت دفاترنا ودفاتر المصرف الرقم نفسه: 1,133,050 درهماً.',
+      facts: [
+        {
+          value: '15 ثانية',
+          text: 'هي متوسط الخطأ في الشروق والغروب مقارنة بجداول المرصد البحري الأمريكي',
+        },
+        { value: '3 ملّي ثانية', text: 'لعملية بحث، ومعها سماء كل رحلة' },
+        { value: '101', text: 'من الجبال والأنهار والجزر والمدن يُعلن عنها بدقيقتها وجانبها' },
+      ],
+      layers: [
+        { name: 'المتصفح', text: 'Vue: السماء صورةً، والمقصورة، وكرة أرضية بكل الرحلات' },
+        { name: 'الخادم', text: 'Rust وaxum: الأسعار والمقاعد والمدفوعات ويوم السفر' },
+        {
+          name: 'الشركة',
+          text: 'مكتبة بلا ساعة: الشمس والقمر والجدول وأي طائرة تطير إلى أين',
+        },
+        { name: 'المصرف', text: 'صعب عن قصد: بطيء ويرفض ويضيّع الأجوبة' },
+        { name: 'SQLite', text: 'ملف للشركة وملف آخر للمصرف' },
+      ],
+      pictures: [
+        'الطريق إلى لندن غداً، والغروب على اليسار',
+        'المقصورة والمنظر من جانبيها',
+        'من في الجو الآن، وأين الليل',
+        'خط لكل طائرة بألوان سمائها',
+      ],
+    },
+  },
+  khayt: {
+    name: 'Khayt',
+    short: 'Khayt',
+    arabic: 'خيط',
+    repos: {
+      api: `${github}/SaaS-Laundry-Management-System_backend`,
+      web: `${github}/SaaS-Laundry-Management-System_frontend`,
+    },
+    pictures: ['start', 'table', 'floor', 'round'],
+    proof: [
+      {
+        lit: 100,
+        of: 100,
+        value: '7,095',
+        en: 'with a drum for every customer',
+        ar: 'بغسالة لكل زبون',
+      },
+      { lit: 21, of: 100, value: '1,513', en: 'when strangers share', ar: 'حين يتشارك الغرباء' },
+    ],
+    en: {
+      line: 'A laundry in which nothing gets lost',
+      pitch:
+        'Software for a laundry in Dubai. Every shirt gets a small sewn mark, once, for life, and a phone reads forty of them at a time. So strangers can share a drum, and every order still comes home complete. The counter knows when it will be ready, the van gets its round, and the customer a link in English or Arabic.',
+      form: 'A reel of red thread, and seams around the house. Khayt means thread: linen used to be marked with a few red stitches.',
+      hard: {
+        title: 'Why most drums turn half empty',
+        text: [
+          'A paper tag belongs to a bag, not to a shirt. So a careful laundry washes every customer alone, and its drums turn half empty. A careless one does not, and a sleeve goes home with somebody else.',
+          'A sewn mark stays on the shirt, but it has to be read when it is turned, creased and half in the shade. The reader is written in Rust without any library and runs in the browser of the phone, so no picture leaves it. In 4,800 pictures, tilted, bent and out of focus, it took one mark for another a single time.',
+        ],
+      },
+      proof:
+        'Twelve practice laundries, three and a half days each, 18,322 pieces. So many loads did they wash:',
+      facts: [
+        { value: '54 ms', text: 'to read forty marks in one picture, on a laptop' },
+        { value: '1', text: 'of 2,482 finished orders was later than promised' },
+        { value: '24 KB', text: 'is the reader that a phone has to load' },
+      ],
+      layers: [
+        {
+          name: 'Browser',
+          text: 'Solid: counter, floor, table, van, and the link of the customer',
+        },
+        { name: 'Reader', text: 'Rust as WebAssembly, in the browser of every phone' },
+        { name: 'API', text: 'axum: who may do what, and what is written down' },
+        { name: 'Floor', text: 'What may share water, in which drum, and until when it can wait' },
+        { name: 'SQLite', text: 'A file for every laundry' },
+      ],
+      pictures: [
+        'The first page, in cross-stitch',
+        'The camera moves over the pile, and orders come together',
+        'The drums, and what they would have been with one for every customer',
+        'A van on the real streets of Dubai',
+      ],
+    },
+    ar: {
+      line: 'مغسلة لا يضيع فيها شيء',
+      pitch:
+        'برنامج لمغسلة في دبي. تحصل كل قطعة على علامة صغيرة مخيطة، مرة واحدة وإلى الأبد، ويقرأ الهاتف أربعين منها دفعة واحدة. فيمكن لثياب الغرباء أن تتشارك الغسالة، ويعود كل طلب كاملاً. يعرف الاستقبال متى يجهز، وتحصل الشاحنة على جولتها، والزبون على رابط بالعربية أو الإنجليزية.',
+      form: 'بكرة خيط أحمر، ودرزات حول المبنى. فقديماً كان الكتان يُعلَّم ببضع غرز حمراء كي لا يضيع.',
+      hard: {
+        title: 'لماذا تدور معظم الغسالات نصف فارغة',
+        text: [
+          'البطاقة الورقية تخص الكيس لا القميص. لذلك تغسل المغسلة الحريصة ثياب كل زبون وحدها، فتدور غسالاتها نصف فارغة. أما غير الحريصة فلا تفعل، ويذهب قميص إلى بيت غير بيته.',
+          'العلامة المخيطة تبقى على القميص، لكن يجب أن تُقرأ وهي مقلوبة ومجعّدة ونصفها في الظل. كُتب القارئ بلغة Rust من دون أي مكتبة ويعمل في متصفح الهاتف، فلا تغادره أي صورة. وفي 4,800 صورة مائلة ومنحنية وغير واضحة أخطأ بين علامتين مرة واحدة فقط.',
+        ],
+      },
+      proof:
+        'اثنتا عشرة مغسلة تدريبية، ثلاثة أيام ونصف لكل منها، و18,322 قطعة. وهذا عدد الغسلات التي احتاجتها:',
+      facts: [
+        { value: '54 ملّي ثانية', text: 'لقراءة أربعين علامة في صورة واحدة على حاسوب محمول' },
+        { value: '1', text: 'من 2,482 طلباً منجزاً تأخر عن موعده' },
+        { value: '24 KB', text: 'هو حجم القارئ الذي يحمّله الهاتف' },
+      ],
+      layers: [
+        { name: 'المتصفح', text: 'Solid: الاستقبال والغسالات والطاولة والشاحنة ورابط الزبون' },
+        { name: 'القارئ', text: 'Rust بصيغة WebAssembly في متصفح كل هاتف' },
+        { name: 'الخادم', text: 'axum: من يحق له ماذا، وما الذي يُسجَّل' },
+        { name: 'الغسالات', text: 'ما الذي يُغسل معاً، وفي أي غسالة، وإلى متى يمكنه الانتظار' },
+        { name: 'SQLite', text: 'ملف لكل مغسلة' },
+      ],
+      pictures: [
+        'الصفحة الأولى مطرّزة بالغرز',
+        'تمر الكاميرا فوق الكومة فتجتمع الطلبات',
+        'الغسالات، وكم كانت ستكون بغسالة لكل زبون',
+        'شاحنة في شوارع دبي الحقيقية',
+      ],
+    },
+  },
+  barid: {
+    name: 'Barid',
+    short: 'Barid',
+    arabic: 'بريد',
+    repos: {
+      api: `${github}/Event-Driven-Workflow-Automation-Engine-BE`,
+      web: `${github}/Event-Driven-Workflow-Automation-Engine-FE`,
+    },
+    pictures: ['wall', 'run', 'dead', 'edit'],
+    proof: [{ lit: 80, of: 80 }],
+    en: {
+      line: 'An order comes in, the rest happens by itself',
+      pitch:
+        'Charge the card, ask the manager if it is a big order, call the courier, wait for the parcel, say thank you. You hang these stations on a wall and join them with tubes, and from then on every order flies through by itself. It also arrives when the bank is closed for an hour, or when the server loses its power on the way.',
+      form: 'Two houses joined by glass tubes, and a red letter box in front of them. Barid means post.',
+      hard: {
+        title: 'Did the bank take the money?',
+        text: [
+          'A request goes out, and no answer comes. Perhaps it never arrived and has to be sent again. Perhaps only the answer was lost, and sending it again charges the card a second time. From here the two look the same.',
+          'So Barid writes down that it is going to ask before it asks, and the request carries a key that stays the same at every attempt, also after a restart. An order is a list of facts, and where it stands is worked out from the list. The lights can go out at any moment: in one example they go out twelve times, and the card is charged once.',
+        ],
+      },
+      proof:
+        '80 orders, a bank that fails three times out of ten, half of them after it has taken the money, and a program that is killed eight times meanwhile. Each window is an order. Lit: everything was done, and only once.',
+      facts: [
+        {
+          value: '4,173',
+          text: 'orders a second on a laptop, each of them on the disk before the answer goes out',
+        },
+        {
+          value: '1,500',
+          text: 'made-up workflows lose their memory up to twelve times each in a test, and still arrive',
+        },
+        {
+          value: '1',
+          text: 'program does all of it, without a queue, a cache or a worker next to it',
+        },
+      ],
+      layers: [
+        {
+          name: 'Browser',
+          text: 'Solid: the wall, the tubes, and a slider that plays an order back',
+        },
+        {
+          name: 'Rehearsal',
+          text: 'The same engine as WebAssembly, for what is not published yet',
+        },
+        { name: 'Server', text: 'axum: 202 means that it is on the disk' },
+        {
+          name: 'Engine',
+          text: 'From what has happened to what happens next, with 14 kinds of stations',
+        },
+        { name: 'SQLite', text: 'A file for every office, and one thread that writes in it' },
+      ],
+      pictures: [
+        'Send an order, and watch it fly',
+        'One order, forwards and backwards',
+        'What could not be delivered, and a button to send it on',
+        'The editor: what is sent, how often, and which way leads where',
+      ],
+    },
+    ar: {
+      line: 'يصل الطلب، والباقي يحدث من تلقاء نفسه',
+      pitch:
+        'اسحب المبلغ من البطاقة، واسأل المدير إن كان الطلب كبيراً، واتصل بشركة التوصيل، وانتظر الطرد، ثم اشكر الزبون. تعلّق هذه المحطات على جدار وتصل بينها بأنابيب، ومن ثم يطير كل طلب عبرها من تلقاء نفسه. ويصل أيضاً حين يُغلق المصرف ساعة، أو حين تنقطع الكهرباء عن الخادم في الطريق.',
+      form: 'مبنيان تصل بينهما أنابيب من زجاج، وأمامهما صندوق بريد أحمر.',
+      hard: {
+        title: 'هل أخذ المصرف المال؟',
+        text: [
+          'يخرج السؤال ولا يأتي جواب. ربما لم يصل أبداً ويجب إرساله مرة أخرى. وربما ضاع الجواب وحده، وإرساله مرة أخرى يسحب المبلغ مرتين. ومن هنا تبدو الحالتان متشابهتين.',
+          'لذلك يكتب بريد أنه سيسأل قبل أن يسأل، ويحمل السؤال مفتاحاً يبقى نفسه في كل محاولة، حتى بعد إعادة التشغيل. والطلب قائمة من الوقائع، ومنها يُستنتج أين وصل. ويمكن أن تنطفئ الأضواء في أي لحظة: في أحد الأمثلة تنطفئ اثنتي عشرة مرة، ويُسحب المبلغ مرة واحدة.',
+        ],
+      },
+      proof:
+        '80 طلباً، ومصرف يفشل ثلاث مرات من كل عشر، نصفها بعد أن أخذ المال، وبرنامج يُوقَف قسراً ثماني مرات في الأثناء. كل نافذة طلب. والمضاءة: تم كل شيء، ومرة واحدة فقط.',
+      facts: [
+        {
+          value: '4,173',
+          text: 'طلباً في الثانية على حاسوب محمول، وكل منها على القرص قبل أن يخرج الجواب',
+        },
+        {
+          value: '1,500',
+          text: 'مسار مختلق يفقد كل منها ذاكرته حتى اثنتي عشرة مرة في اختبار، ويصل مع ذلك',
+        },
+        { value: '1', text: 'برنامج واحد يفعل كل ذلك، بلا طابور ولا ذاكرة مؤقتة بجانبه' },
+      ],
+      layers: [
+        { name: 'المتصفح', text: 'Solid: الجدار والأنابيب، ومؤشر يعيد عرض رحلة الطلب' },
+        { name: 'التجربة', text: 'المحرك نفسه بصيغة WebAssembly لما لم يُنشر بعد' },
+        { name: 'الخادم', text: 'axum: الرمز 202 يعني أن الطلب على القرص' },
+        { name: 'المحرك', text: 'مما حدث إلى ما يحدث بعده، مع 14 نوعاً من المحطات' },
+        { name: 'SQLite', text: 'ملف لكل مكتب، وخيط واحد يكتب فيه' },
+      ],
+      pictures: [
+        'أرسل طلباً وشاهده يطير',
+        'طلب واحد إلى الأمام وإلى الوراء',
+        'ما لم يمكن تسليمه، وزر يرسله من جديد',
+        'المحرر: ما الذي يُرسل، وكم مرة، وإلى أين يقود كل طريق',
+      ],
+    },
+  },
+  baqala: {
+    name: 'Baqala',
+    short: 'Baqala',
+    arabic: 'بقالة',
+    repos: {
+      api: `${github}/Quick-Commerce-Grocery-BE`,
+      web: `${github}/Quick-Commerce-Grocery-FE`,
+    },
+    pictures: ['home', 'plan', 'dispatch', 'slots'],
+    proof: [
+      {
+        lit: 64,
+        of: 100,
+        value: '63.5%',
+        en: 'one bag for each rider, in turn',
+        ar: 'كيس لكل سائق بالدور',
+      },
+      { lit: 96, of: 100, value: '95.9%', en: 'by the plan', ar: 'حسب الخطة' },
+    ],
+    en: {
+      line: 'Groceries at the door when they were promised',
+      pitch:
+        'A shop in Karama that no customer ever enters. Six people walk between the shelves with other people’s lists, and scooters come and go at the back door. Baqala knows where every bottle lies and when it expires, which hours can still be sold, and who should ride where with what.',
+      form: 'The grocery at the corner, with a striped awning and fruit outside. In the Gulf it is called a baqala. On the roof stands a bag that is ready to go.',
+      hard: {
+        title: 'Who rides where?',
+        text: [
+          'The obvious way is to give every packed bag to the rider who has waited longest. Then two of them ride to the same street, one behind the other, and when it rains more than half of the orders are late.',
+          'Baqala looks at up to ten orders and eight riders at once, tries every trip with one, two or three bags, and finds the way to share them out that costs the least. That is the best plan there is and not a good guess: a test compares it with all the others. It takes less than a millisecond, so there is a new one whenever something happens.',
+        ],
+      },
+      proof:
+        'The same days twice, with the same customers, the same riders and the same weather. So many orders were on time:',
+      facts: [
+        { value: '14.1', text: 'minutes to the door. One bag for each rider needs 32.2' },
+        {
+          value: '23',
+          text: 'bottles are left and 60 people want one: 23 get a basket, and 37 a clear no',
+        },
+        {
+          value: '48',
+          text: 'copies of the store live through the next three hours when somebody asks “what if”, in half a second',
+        },
+      ],
+      layers: [
+        { name: 'Browser', text: 'React: the office, the shop, and phones for pickers and riders' },
+        { name: 'Pictures', text: 'Streets on a canvas, and goods that were painted with WebGPU' },
+        { name: 'Server', text: 'axum, and a stream that tells only what has changed' },
+        { name: 'Store', text: 'No clock, no disk, no network: the same seed gives the same day' },
+        { name: 'SQLite', text: 'The book, in which every unit that moves is a line' },
+      ],
+      pictures: [
+        'The evening at a glance: who is on the road, and what needs a decision',
+        'The shelves from above, with everybody who is picking',
+        'Every trip, on the map and on the clock',
+        'An hour is full when no round has room for one more door',
+      ],
+    },
+    ar: {
+      line: 'البقالة عند الباب في الموعد الموعود',
+      pitch:
+        'متجر في الكرامة لا يدخله أي زبون. يمشي ستة أشخاص بين الرفوف بقوائم غيرهم، وتأتي الدراجات وتذهب من الباب الخلفي. يعرف بقالة أين توجد كل زجاجة ومتى تنتهي صلاحيتها، وأي الساعات ما زالت تُباع، ومن يذهب إلى أين وبماذا.',
+      form: 'بقالة الزاوية بمظلتها المخططة وفاكهتها أمام الباب، وعلى السطح كيس جاهز للانطلاق.',
+      hard: {
+        title: 'من يذهب إلى أين؟',
+        text: [
+          'الطريقة البديهية أن يُعطى كل كيس جاهز للسائق الذي انتظر أطول مدة. فيذهب اثنان إلى الشارع نفسه واحداً خلف الآخر، وحين تمطر يتأخر أكثر من نصف الطلبات.',
+          'ينظر بقالة إلى ما يصل إلى عشرة طلبات وثمانية سائقين معاً، ويجرّب كل رحلة بكيس أو كيسين أو ثلاثة، ويجد التوزيع الأقل كلفة. وهذه أفضل خطة ممكنة لا تخمين جيد: يقارنها اختبار بكل الخطط الأخرى. ولا يستغرق ذلك جزءاً من الألف من الثانية، فتُوضع خطة جديدة كلما حدث شيء.',
+        ],
+      },
+      proof:
+        'الأيام نفسها مرتين، بالزبائن أنفسهم والسائقين أنفسهم والطقس نفسه. وهذه نسبة الطلبات التي وصلت في موعدها:',
+      facts: [
+        { value: '14.1', text: 'دقيقة إلى الباب. أما كيس لكل سائق فيحتاج إلى 32.2' },
+        {
+          value: '23',
+          text: 'زجاجة بقيت و60 شخصاً يريدونها: يحصل 23 على سلة، و37 على «لا» واضحة',
+        },
+        {
+          value: '48',
+          text: 'نسخة من المتجر تعيش الساعات الثلاث القادمة حين يسأل أحدهم «ماذا لو»، في نصف ثانية',
+        },
+      ],
+      layers: [
+        { name: 'المتصفح', text: 'React: المكتب والمتجر وهواتف العاملين والسائقين' },
+        { name: 'الصور', text: 'شوارع على اللوحة، وبضائع رُسمت باستخدام WebGPU' },
+        { name: 'الخادم', text: 'axum، مع بث لا يقول إلا ما تغيّر' },
+        { name: 'المتجر', text: 'بلا ساعة ولا قرص ولا شبكة: البذرة نفسها تعطي اليوم نفسه' },
+        { name: 'SQLite', text: 'الدفتر، وفيه سطر لكل قطعة تتحرك' },
+      ],
+      pictures: [
+        'المساء في نظرة: من في الطريق، وما الذي يحتاج إلى قرار',
+        'الرفوف من الأعلى، ومعها كل من يجمع الطلبات',
+        'كل رحلة على الخريطة وعلى الساعة',
+        'تمتلئ الساعة حين لا تتسع أي جولة لباب آخر',
+      ],
+    },
+  },
+  luqma: {
+    name: 'Luqma',
+    short: 'Luqma',
+    arabic: 'لقمة',
+    repos: {
+      api: `${github}/Food-Delivery-Platform-BE`,
+      web: `${github}/Food-Delivery-Platform-FE`,
+    },
+    pictures: ['evening', 'order', 'kitchens', 'admin'],
+    proof: [{ lit: 84, of: 100 }],
+    en: {
+      line: 'Dinner, followed up to the right floor',
+      pitch:
+        'Food delivery for Dubai Marina, where the last part of every ride goes upwards. Customers, restaurants, riders and the admin each have a website with a login of their own, and behind it they meet in the same city. On the first page three phones play an evening next to each other.',
+      form: 'The way of one order: along the street, up in the lift, to a door on the 13th floor. Luqma means bite.',
+      hard: {
+        title: 'The scooter that drove through a house',
+        text: [
+          'Between towers a phone hears the satellites by way of some facade. Half of the time it is wrong by seven metres or more, and for a while always in the same direction. Draw the riders where their phones say, and they ride through living rooms.',
+          'So Luqma keeps up to 28 guesses, each of them a place on a street. They ride on, split at every crossing, and every report decides which of them are still likely. In a tower there are no satellites, but the air gets thinner with every floor, and a phone can measure that. So the customer sees the lift go up.',
+        ],
+      },
+      proof:
+        'Twelve made-up days with 3,648 orders. Each window is one order in a hundred. Lit: it came within the few minutes that the customer had been told at the start.',
+      facts: [
+        {
+          value: '2.6 m',
+          text: 'is how far the scooter on the map is off, where the phone is off by 6.8 m',
+        },
+        {
+          value: '187',
+          text: 'towers to order to, among 1,921 buildings of the real Dubai Marina',
+        },
+        { value: '2 ms', text: 'until a tap is answered, with a hundred cities on one laptop' },
+      ],
+      layers: [
+        { name: 'Browser', text: 'Svelte: four websites and a stage, with the city in WebGL' },
+        { name: 'Line', text: 'One WebSocket for each app, which hears only what it needs to' },
+        {
+          name: 'City',
+          text: 'Rust: kitchens, riders and towers. The same seed, the same evening',
+        },
+        { name: 'Tracker', text: '28 guesses on the streets, and the air pressure in the lift' },
+        { name: 'SQLite', text: 'The city now and then, and every command before it is answered' },
+      ],
+      pictures: [
+        'An evening on three phones: customer, kitchen and rider',
+        'The way of one order, as the customer sees it',
+        'Kitchens by the minutes to your floor, the lift included',
+        'The admin: every open order, and every rider on the map',
+      ],
+    },
+    ar: {
+      line: 'عشاء تتابعه حتى الطابق الصحيح',
+      pitch:
+        'توصيل طعام في مرسى دبي، حيث يصعد الجزء الأخير من كل رحلة إلى أعلى. للزبائن والمطاعم والسائقين والإدارة مواقع منفصلة، لكل منها تسجيل دخول خاص، وخلفها يلتقون في المدينة نفسها. وعلى الصفحة الأولى تعيش ثلاثة هواتف متجاورة أمسية كاملة.',
+      form: 'طريق طلب واحد: على طول الشارع، ثم صعوداً بالمصعد إلى باب في الطابق الثالث عشر.',
+      hard: {
+        title: 'الدراجة التي مرّت عبر بيت',
+        text: [
+          'بين الأبراج تصل إشارة الأقمار إلى الهاتف بعد أن ترتد عن واجهة ما. في نصف الوقت يخطئ بسبعة أمتار أو أكثر، ويبقى الخطأ في الاتجاه نفسه لفترة. وإذا رُسم السائقون حيث تقول هواتفهم مرّوا عبر غرف الجلوس.',
+          'لذلك يحتفظ لقمة بما يصل إلى 28 تخميناً، كل منها مكان على شارع. تمضي كلها إلى الأمام، وتتفرع عند كل تقاطع، ويقرر كل بلاغ أيها ما زال محتملاً. وفي البرج لا توجد أقمار، لكن الهواء يخفّ مع كل طابق، والهاتف يستطيع أن يقيس ذلك. فيرى الزبون المصعد وهو يصعد.',
+        ],
+      },
+      proof:
+        'اثنا عشر يوماً مختلقاً فيها 3,648 طلباً. كل نافذة طلب من كل مئة. والمضاءة: وصل ضمن الدقائق القليلة التي قيلت للزبون في البداية.',
+      facts: [
+        {
+          value: '2.6 متر',
+          text: 'هو خطأ موقع الدراجة على الخريطة، بينما يخطئ الهاتف بمقدار 6.8 متر',
+        },
+        { value: '187', text: 'برجاً يمكن الطلب إليها، بين 1,921 مبنى في مرسى دبي الحقيقي' },
+        { value: '2 ملّي ثانية', text: 'حتى يأتي الرد على اللمسة، مع مئة مدينة على حاسوب واحد' },
+      ],
+      layers: [
+        { name: 'المتصفح', text: 'Svelte: أربعة مواقع ومسرح، والمدينة مرسومة بـ WebGL' },
+        { name: 'الخط', text: 'اتصال WebSocket لكل تطبيق، لا يسمع إلا ما يحتاج إليه' },
+        { name: 'المدينة', text: 'Rust: مطابخ وسائقون وأبراج. البذرة نفسها تعطي الأمسية نفسها' },
+        { name: 'المتابعة', text: '28 تخميناً على الشوارع، وضغط الهواء في المصعد' },
+        { name: 'SQLite', text: 'المدينة بين حين وآخر، وكل أمر قبل الرد عليه' },
+      ],
+      pictures: [
+        'أمسية على ثلاثة هواتف: الزبون والمطبخ والسائق',
+        'طريق طلب واحد كما يراه الزبون',
+        'مطابخ مرتبة بالدقائق إلى طابقك، والمصعد محسوب',
+        'الإدارة: كل طلب مفتوح وكل سائق على الخريطة',
+      ],
+    },
+  },
 };
 
 /** What the projects stand on. Every row was read from the dependencies and the code of the repositories. */
@@ -1876,8 +2640,11 @@ export interface Technology {
 
 const without = (...slugs: Slug[]) => SLUGS.filter((slug) => !slugs.includes(slug));
 
-/** The browser side of the others is Angular, Vue, Svelte, Leptos, Solid and Flutter. */
-const REACT = without('mizan', 'sira', 'makhzan', 'ratib', 'daftar', 'nida');
+/** One program with its data in a file beside it. */
+const ONE_FILE: Slug[] = ['sufra', 'sama', 'khayt', 'barid', 'baqala', 'luqma'];
+
+/** The browser side of the others is Angular, Vue, Svelte, Leptos, Solid, Preact and Flutter, or React alone. */
+const REACT = without('mizan', 'sira', 'makhzan', 'ratib', 'daftar', 'nida', 'jawab', ...ONE_FILE);
 
 const PYTHON: Slug[] = [
   'muzayada',
@@ -1892,29 +2659,30 @@ const PYTHON: Slug[] = [
 ];
 
 export const TECHNOLOGIES: Technology[] = [
-  { name: 'PostgreSQL', used: 'all' },
   { name: 'Docker, GitHub Actions', used: 'all' },
+  { name: 'PostgreSQL', used: without(...ONE_FILE) },
   {
     name: 'English and Arabic',
     en: 'English and Arabic, both directions',
     ar: 'العربية والإنجليزية بالاتجاهين',
-    used: 'all',
+    used: without('jawab', 'sama', 'barid', 'baqala', 'luqma'),
   },
   { name: 'TypeScript', used: without('ratib', 'nida') },
-  { name: 'Tailwind CSS', used: without('mizan', 'nida') },
+  { name: 'Tailwind CSS', used: without('mizan', 'nida', 'jawab', ...ONE_FILE) },
   {
     name: 'Property-based tests',
     en: 'Property-based tests',
     ar: 'اختبارات بخصائص عامة',
-    used: without('sakan', 'rihla'),
+    used: without('sakan', 'rihla', 'jawab', 'sama'),
   },
   {
     name: 'Job queue',
     en: 'Job queue in the database',
     ar: 'طابور مهام داخل قاعدة البيانات',
-    used: [...PYTHON, 'majlis', 'sira', 'makhzan', 'ratib', 'nida', 'masroof', 'thaman'],
+    used: [...PYTHON, 'majlis', 'sira', 'makhzan', 'ratib', 'nida', 'masroof', 'thaman', 'sanad'],
   },
-  { name: 'React, TanStack Query', used: REACT },
+  { name: 'React', used: [...REACT, 'baqala'] },
+  { name: 'TanStack Query', used: REACT },
   {
     name: 'Next.js',
     used: REACT.filter((slug) => !['majlis', 'masroof', 'thaman'].includes(slug)),
@@ -1933,6 +2701,9 @@ export const TECHNOLOGIES: Technology[] = [
       'qanat',
       'majlis',
       'nida',
+      'jawab',
+      'sufra',
+      'luqma',
     ],
   },
   {
@@ -1949,9 +2720,11 @@ export const TECHNOLOGIES: Technology[] = [
       'sira',
       'nida',
       'masroof',
+      'sanad',
+      'jawab',
     ],
   },
-  { name: 'Python, FastAPI, Django', used: [...PYTHON, 'thaman'] },
+  { name: 'Python, FastAPI, Django', used: [...PYTHON, 'thaman', 'sanad', 'jawab'] },
   {
     name: 'Statistics',
     en: 'Statistics, machine learning',
@@ -1967,27 +2740,45 @@ export const TECHNOLOGIES: Technology[] = [
       'makhzan',
       'masroof',
       'thaman',
+      'sanad',
+      'jawab',
+      'luqma',
     ],
   },
   {
     name: 'Maps',
     en: 'Maps',
     ar: 'خرائط',
-    used: ['sakan', 'rihla', 'sayyara', 'nida', 'thaman'],
+    used: ['sakan', 'rihla', 'sayyara', 'nida', 'thaman', 'sama', 'khayt', 'baqala', 'luqma'],
   },
-  { name: 'Rust, axum', used: ['majlis', 'ratib', 'daftar'] },
+  { name: 'Rust, axum', used: ['majlis', 'ratib', 'daftar', ...ONE_FILE] },
+  {
+    name: 'SQLite, redb',
+    en: 'SQLite or redb, in one file',
+    ar: 'SQLite أو redb في ملف واحد',
+    used: ONE_FILE,
+  },
+  {
+    name: 'WebAssembly',
+    en: 'Rust in the browser (WebAssembly)',
+    ar: 'Rust في المتصفح (WebAssembly)',
+    used: ['ratib', 'sufra', 'khayt', 'barid'],
+  },
+  { name: 'Svelte, SvelteKit', used: ['makhzan', 'jawab', 'luqma'] },
+  { name: 'Solid', used: ['daftar', 'khayt', 'barid'] },
+  { name: 'Vue', used: ['sira', 'sama'] },
+  { name: 'Preact', used: ['sanad', 'sufra'] },
+  {
+    name: 'ONNX Runtime',
+    en: 'Models on our own server (ONNX)',
+    ar: 'نماذج على خادمنا (ONNX)',
+    used: ['sanad', 'jawab'],
+  },
   { name: 'NestJS, Drizzle', used: ['sakan', 'rihla'] },
   { name: 'Stripe', used: ['rihla', 'sayyara'] },
   { name: 'Java, Spring Boot, Angular', used: ['mizan'] },
-  { name: 'C#, .NET, Vue, Nuxt', used: ['sira'] },
-  { name: 'Go, Svelte, SvelteKit', used: ['makhzan'] },
-  {
-    name: 'Leptos, WebAssembly',
-    en: 'Rust in the browser (Leptos)',
-    ar: 'Rust في المتصفح (Leptos)',
-    used: ['ratib'],
-  },
-  { name: 'Solid, SolidStart', used: ['daftar'] },
+  { name: 'C#, .NET', used: ['sira'] },
+  { name: 'Go', used: ['makhzan'] },
   { name: 'Elixir, Phoenix, Flutter', used: ['nida'] },
   { name: 'Kotlin, Ktor, React Native', used: ['masroof'] },
 ];

@@ -109,6 +109,32 @@ export class Shape {
   }
 }
 
+/** A point on a way with corners: 0 is its beginning, 1 its end. */
+export function along(way: Vec[], share: number): Vec {
+  const legs = way.slice(1).map((p, i) => Math.hypot(...minus(p, way[i])));
+  let rest = share * legs.reduce((sum, leg) => sum + leg, 0);
+  let i = 0;
+  while (i < legs.length - 1 && rest > legs[i]) rest -= legs[i++];
+  const k = legs[i] ? rest / legs[i] : 0;
+  const [a, b] = [way[i], way[i + 1]];
+  return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+}
+
+/** The same way with round corners. */
+export function soften(way: Vec[], radius: number): Vec[] {
+  return way.flatMap((corner, i): Vec[] => {
+    if (i === 0 || i === way.length - 1) return [corner];
+    const toward = (to: Vec): Vec => {
+      const leg = Math.hypot(...minus(to, corner));
+      return along([corner, to], Math.min(0.5, radius / leg));
+    };
+    const [a, b] = [toward(way[i - 1]), toward(way[i + 1])];
+    return [0, 0.2, 0.4, 0.6, 0.8, 1].map((t) =>
+      along([along([a, corner], t), along([corner, b], t)], t),
+    );
+  });
+}
+
 /** Random numbers that are the same on every visit. */
 export function dice(seed: number) {
   let state = seed;
